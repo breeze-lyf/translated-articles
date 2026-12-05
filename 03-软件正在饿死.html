@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>软件吞噬了世界，如今自己却快饿死了 — Andrew Wilkinson</title>
+<style>
+  :root { --bg:#faf9f7; --card:#ffffff; --text:#2b2926; --muted:#6f6a63; --accent:#c2542a; --line:#e8e3dc; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif; line-height:1.9; font-size:17px; }
+  main { max-width:760px; margin:0 auto; padding:56px 24px 96px; }
+  header.meta { border-bottom:2px solid var(--accent); padding-bottom:24px; margin-bottom:40px; }
+  .kicker { color:var(--accent); font-weight:700; font-size:14px; letter-spacing:.12em; text-transform:uppercase; }
+  h1 { font-size:34px; line-height:1.35; margin:12px 0 10px; }
+  .byline { color:var(--muted); font-size:14px; }
+  .byline a { color:var(--accent); text-decoration:none; }
+  h2 { font-size:24px; margin:48px 0 16px; padding-left:14px; border-left:4px solid var(--accent); }
+  h3 { font-size:19px; margin:32px 0 12px; }
+  p { margin:0 0 18px; }
+  strong { color:#111; }
+  table { width:100%; border-collapse:collapse; margin:24px 0; font-size:15px; }
+  th,td { border:1px solid var(--line); padding:10px 14px; text-align:left; vertical-align:top; }
+  th { background:#f3efe9; }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  blockquote { margin:24px 0; padding:14px 22px; background:#f6f2ec; border-left:4px solid var(--accent); color:#4c4740; }
+  ul,ol { padding-left:1.4em; margin:0 0 18px; }
+  li { margin-bottom:10px; }
+  code { background:#f0ece5; border:1px solid var(--line); border-radius:4px; padding:1px 6px; font-size:14px; font-family:"SF Mono",Menlo,Consolas,monospace; }
+  footer { margin-top:64px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+<header class="meta">
+  <div class="kicker">翻译文章 · 03</div>
+  <h1>软件吞噬了世界，如今自己却快饿死了</h1>
+  <p class="byline">作者：Andrew Wilkinson ｜ <a href="https://x.com/awilkinson/article/2127434438682542350">X 原文</a> ｜ 中文全文翻译</p>
+</header>
+
+<p>光是打出这句话，我就有点坐立不安。毕竟过去二十年，我一直在创办、收购和持有互联网及软件公司。</p>
+
+<p>我热爱软件。我的整个职业生涯，就是在买那些我称为「互联网上的干洗店和洗车店」的生意：不光鲜，但能赚钱，客户不轻易流失，收入能持续进账。买下来之后，我不去瞎折腾，让它们自己慢慢复利增长。</p>
+
+<p>二十年来，SaaS 一直是地球上最好的商业模式。利润率高、客户锁定、现金流可预测。Vista、Thoma Bravo、Constellation Software 这样的投资巨头，把软件订阅当成坚不可摧、还能抵御通胀的收费站，靠它创造了数百亿美元的财富。</p>
+
+<p>现在呢？我觉得，<strong>软件作为一个独立的生意门类，基本到头了。</strong></p>
+
+<p>我们是一群肖像画家，而照相机刚刚问世。</p>
+
+<p>十五年前，马克·安德里森写下那句名言：「软件正在吞噬世界。」</p>
+
+<p>很快，OpenAI、Anthropic 和 Google 就会吞噬软件。</p>
+
+<p>投资人布拉德·格斯特纳最近分享了一个简单的投资思路：「你要持有的是那些模型越聪明，生意就越好的公司。」</p>
+
+<p>我听到这句话，当场愣住了。</p>
+
+<p>仔细想想：<strong>当 AI 模型能做更多事时，哪些软件公司的生意真的会变好？</strong></p>
+
+<p>环顾软件行业，至少在其中 95% 的范围里，我费劲也想不出几家。</p>
+
+<p>每当我在饭局上提起这事，创业者朋友就会立刻列举那些不会消失的东西：老客户永远不会取消的僵尸订阅、财富 500 强臃肿的企业软件、合规要求极严的细分市场，或者没人敢碰、已经跑了四十年的大型机代码。</p>
+
+<p>最后，他们总会补上同一句：「放轻松。当年大家也说流媒体会杀死黑胶唱片，可现在不还有唱片店吗？」</p>
+
+<p>当然有。区别是，1995 年开连锁唱片店的人出门坐私人飞机。今天，他开的是一辆破旧的福特 Taurus。</p>
+
+<p>软件不会消失。事实上，软件会比以往任何时候都多。</p>
+
+<p><strong>正在消失的是利润率、护城河，以及做软件的人靠它积累的财富。</strong></p>
+
+<h2>从一款产品，变成一个功能</h2>
+
+<p>你甚至不用费劲眺望未来。回头看看过去两年：OpenAI 和 Anthropic 随手发几个小更新，就把估值十亿美元的公司、风投追捧的赛道、上市 SaaS 明星，变成了产品功能列表上的一个勾选项。</p>
+
+<ul>
+  <li><strong>Stack Overflow：</strong> 每月提问量从峰值的 20 多万跌到约 1,400，降幅 99%。开发者已经不必离开终端去找答案。</li>
+  <li><strong>AI 编程初创公司：</strong> 先是给 AI 套壳的编程产品吃掉了传统开发工具，现在轮到前沿模型公司吃掉这些套壳产品。Anthropic 发布 Claude Code，几乎一夜之间拿下企业 AI 编程支出的一半以上；OpenAI 推出 Codex，直接挡在几十家拿了风投资金的编程初创公司面前。Windsurf（原 Codeium）的 CEO 被 Google 挖走，公司随后被拆分并并入 Devin；Accel 投资的同类产品 Rocket，前不久还在争取 5 亿美元估值，随后宣布彻底关停。</li>
+  <li><strong>Chegg：</strong> ChatGPT 把这家公司存在的理由整个吃掉了。Chegg 裁掉三分之二的员工，曾达 140 亿美元的市值跌去 99%，股价在 1 美元左右。</li>
+  <li><strong>Character.ai：</strong> 曾是估值数十亿美元、备受追捧的独角兽。ChatGPT 原生支持语音、记忆和自定义角色后，它走到了申请破产这一步。</li>
+  <li><strong>Tome：</strong> 从顶级风投那里融了几千万美元，想做 AI 幻灯片的未来。等 Claude Artifacts 和 ChatGPT 能在对话里直接生成幻灯片和文档，它就彻底关停了演示文稿应用。</li>
+  <li><strong>Jasper 和 AI 文案 SaaS：</strong> Jasper 曾以 15 亿美元估值融资。ChatGPT Canvas 和 Claude Projects 把写营销文案、调整语气变成免费标配之后，它的生意就被掏空了。</li>
+  <li><strong>Notion Mail：</strong> Notion 高调推出自己的 AI 邮件应用，随后悄悄关停，因为用户干脆绕开邮箱应用，让独立 AI 智能体直接管理邮件。</li>
+  <li><strong>Claude Cowork 引发的 2,850 亿美元蒸发：</strong> 今年早些时候，Anthropic 推出 Claude Cowork，同时发布了 11 个面向销售、财务、法务和数据工作的开源插件。一位记者录下自己不到十分钟就做出一个能用的 Monday.com 看板复刻版。华尔街随即陷入恐慌，48 小时内，SaaS 公司市值蒸发了 2,850 亿美元。</li>
+  <li><strong>AI 研究套壳产品：</strong> 数百家 Y Combinator 初创公司围绕文档问答、音频摘要和市场调研做产品，比如前 NotebookLM 开发者做的、刚刚关停的 Huxe。超长上下文窗口和 OpenAI 的 Deep Research 一来，这些产品几乎一夜之间就失去了立足之地。</li>
+  <li><strong>建站工具：</strong> 我们自己的投资组合里，以前每月在 Webflow 上花数千美元。现在用 ChatGPT 的建站功能或 Vercel，成本只是过去的一小部分。AI 从头到尾把网站做出来，让 Wix 和 Webflow 这类平台显得完全没必要。</li>
+</ul>
+
+<h2>一个人用 Claude，十天复刻了 Adobe 整套价值数百亿美元的软件</h2>
+
+<p>低端市场已经是一片血海，这点大家都认：热量追踪、习惯打卡、基本待办清单，一上来就是比谁更便宜。</p>
+
+<p>现在，聪明的技术型创始人会往技术栈上面看，借此安慰自己。</p>
+
+<p>他们说：「好吧，凭感觉让 AI 写代码——也就是所谓的 vibe coding——确实能干掉套壳应用。可你试试用 Claude 重做 Adobe Creative Cloud、Microsoft Office 或 Supabase？别疯了。这些东西是数千个顶尖工程师花了几十年做出来的。」</p>
+
+<p>偏偏有个人刚刚就这么做了。</p>
+
+<p>最近，一位叫 Brandon Thomas 的工程师用 Claude 花了约十天，在一个叫 ArtCraft 的项目下，用 Rust 从头独立实现了七款 Adobe 旗舰应用的原生开源复刻版：Photoshop（复刻版叫 PhotoCraft）、Premiere、After Effects、Illustrator、Lightroom、InDesign 和 Acrobat。PhotoCraft 几乎一夜之间就在 GitHub 上拿到了数万颗星。它能打开带图层的 <code>.psd</code> 文件，快捷键就在你下意识去按的位置，还预先做好了接口，让 AI 智能体可以操控整个应用。</p>
+
+<p>几天后，他又顺手放出了 Word、Excel 和 PowerPoint 的开源复刻版。接下来瞄准的是 AutoCAD 和 SolidWorks。</p>
+
+<p>不出所料，软件工程师们跑到评论区嗤之以鼻：「我下了，画笔卡得很！只做到 Photoshop 的 60%！根本不能拿来接客户的活！」</p>
+
+<p>这完全没抓住重点。<strong>一个人，凭一份 AI 订阅，十天复刻了 Adobe 这个 2,000 亿美元帝国的六成，然后把它交给了一大群开发者。</strong> 现在，这些开发者自己的编程智能体正昼夜不停地提交代码。</p>
+
+<p>可就算是那些被开源复刻版吓到的人，还是想得太小了。</p>
+
+<p>开源平替只是个大约三年的过渡。GitHub 上免费的 Photoshop 复刻版也好，开源 CRM 也好，都有一个巨大的阻力：你得换软件。你还是要找到它、下载它、部署它、迁移文件，再学一套新工具。惯性这东西很厉害。很多企业宁可继续给 Adobe 或 Salesforce 付钱，也不想折腾。</p>
+
+<p>真正的灭绝事件发生在下一步：<strong>你根本不用「换」软件，因为 ChatGPT 和 Claude 会在更上游接住你的需求，当场生成工具。</strong></p>
+
+<p>想想今天你在 Google 搜「飞纽约的航班」会发生什么。你不用再点进 Expedia、注册账号、学习它的界面。Google 把这个需求截在上游，直接在搜索结果里放了一套实时航班预订工具。</p>
+
+<p>现在，把这个变化套到地球上的每一款软件上。</p>
+
+<p><strong>很快，生成一个 Microsoft Excel 只要 8 秒。</strong></p>
+
+<p>Fable 5.2 刚刚花了大约 50 小时，从零重建出一个能用的 Excel——连公式和数据透视表都有。消息来自 @MatthewBerman。</p>
+
+<p>如果这种进步速度保持下去，看看会怎样：</p>
+
+<table>
+  <tr><th>年份</th><th>生成 Excel 所需时间</th></tr>
+  <tr><td>2027</td><td class="num">7 小时</td></tr>
+  <tr><td>2028</td><td class="num">57 分钟</td></tr>
+  <tr><td>2029</td><td class="num">8 分钟</td></tr>
+  <tr><td>2030</td><td class="num">1 分钟</td></tr>
+  <tr><td>2031</td><td class="num">8 秒</td></tr>
+</table>
+
+<p>ChatGPT 已经露了一手：它开始在对话结果里直接生成交互界面。现在你问一个问题，它可以不甩给你一大段文字，而是现场做出最方便你使用答案的界面，比如一张可交互的地图，或一个定制的数据视图。</p>
+
+<p>三到五年内，当你把一份乱糟糟的 CSV 扔给 Claude，或者告诉 ChatGPT 你需要剪视频、跟踪销售线索，它不会发给你 Excel、Premiere 或 HubSpot 的链接，甚至不会让你去下载一个开源复刻版。它会在当前窗口里生成你需要的界面和底层软件，比用微波炉热个墨西哥卷饼还快。</p>
+
+<p>你不是转投了竞争对手。<strong>你压根没离开过输入框。</strong></p>
+
+<p>这股浪潮还要多久才会顺着技术栈往上，轮到 Vercel 自己？Supabase 呢？PostHog 呢？甚至 Stripe 呢？</p>
+
+<h2>专注不再是护城河</h2>
+
+<p>在我的整个职业生涯里，一家小软件公司防住科技巨头最有效的一招，就是专注。</p>
+
+<p>每当有人担心 Google、Microsoft 或 Apple 会碾碎自己的初创公司，经典建议总是一样：「别担心。大公司顾不上你那 5,000 万美元的小市场。他们最优秀的产品经理、设计师和工程师就那么多，把他们派去做这么小的市场，会分散主营业务的注意力。」</p>
+
+<p>看看十年里，老派的 Google 是怎么掏空 TripAdvisor 的：</p>
+<ul>
+  <li><strong>2010 年：</strong> 你搜「纽约的酒店」，Google 把你送去 TripAdvisor。</li>
+  <li><strong>2020 年：</strong> 你搜「纽约的酒店」，Google 在页面最上方摆出自家的酒店预订组件，把过路费留给自己。TripAdvisor，一路走好。（去看看它从 2015 年到现在的股价。）</li>
+</ul>
+
+<p>Google 观察人们搜什么，再围绕流量最高的关键词做垂直产品，赚了数千亿美元。</p>
+
+<p>那时 B2B 软件公司能活下来，唯一的原因是人才和注意力有限。即便是 Google，也找不到理由从搜索广告业务调走五十个年薪 50 万美元的工程师、产品经理和体验设计师，去做干洗店、兽医诊所或中型企业 CRM 的小众软件。专注是零和游戏。选了航班和酒店，就意味着放弃一万个更小的垂直市场。</p>
+
+<p>现在，专注不再重要。</p>
+
+<p>当程序员、产品经理和设计师不再是稀缺的人力，而变成可以无限调动的后台算力，机会成本就消失了。</p>
+
+<p>OpenAI、Anthropic 和进入 Gemini 时代的 Google，不必在电子表格、CRM、白板工具和牙科专用软件之间做选择。只要付电费，它们一夜之间就能调起一万个自主运作的产品团队。</p>
+
+<p>当设计、编写、发布和维护软件的边际成本接近于零时，你不会只做航班和酒店。你会按需把什么都吞下：</p>
+<ul>
+  <li><strong>昨天：</strong> 问 ChatGPT 最好的 CRM 是什么，它推荐 Attio、Pipedrive 和 Zoho。</li>
+  <li><strong>明天：</strong> 问 ChatGPT 最好的 CRM 是什么，它按你的业务量身做一个，30 秒迁好数据，运行成本只剩原来的一小部分。</li>
+</ul>
+
+<h2>按席位收费的崩塌，以及「给智能体做 API」的幻觉</h2>
+
+<p>就算客户明天不把你的软件拔掉、换成 AI 生成的版本，SaaS 也会面对一道残酷的算术题：按席位定价走到了尽头。</p>
+
+<p>过去二十年，B2B 软件靠每人每月收 100 美元印钞。那如果一名能干的经理带五个 AI 智能体，就能完成一个 30 人客服或销售团队的工作呢？就算公司保留 Zendesk 或 Salesforce 的合同，也已经取消了 29 个席位。</p>
+
+<p>再想想，我们当初为什么需要订阅四十种 SaaS：因为人类没法直接读原始数据库。</p>
+
+<p>大多数企业软件，不过是在 SQL 上面搭了一座菜单和漂亮按钮的迷宫，好让人能点来点去。AI 智能体不需要好看的看板，也不需要新手指引。人退出操作流程后，90% 的「用户界面」都没必要存在了。</p>
+
+<p>这就说到了硅谷最新的自我安慰。</p>
+<ul>
+  <li>十年前，建议是：「去学编程。」</li>
+  <li>两年前，是：「去学写提示词。」</li>
+  <li>今天，又改成：「做对智能体友好的 API！优化 SEO，让 AI 智能体来买你的工具！」</li>
+</ul>
+
+<p>往后想五分钟。那些冷静到不讲情面、完全不受情绪影响的 AI 智能体，长期会把钱花在哪？</p>
+
+<p>花在最便宜的同质化供应商那里。</p>
+
+<p>或者更糟：如果模型足够聪明，智能体会完全绕过你，自己把代码写出来。前沿模型已经能重写我们每月付费使用的大多数 API，只是我们还没给它们足够的权限。</p>
+
+<h2>软件就是铝箔</h2>
+
+<p>要给软件行业正在经历的事找个历史类比，我听过最贴切的，不是印刷术，也不是互联网，而是铝。</p>
+
+<p>两百年前，铝是世界上最稀有、最珍贵的金属之一。</p>
+
+<p>国王在国宴上真的会用铝盘招待贵客，地位没那么高的客人反倒只能用金盘子。老师傅靠制作铝器赚得盆满钵满。</p>
+
+<p>后来，化学家找到了从铝土矿里低成本提取铝的方法。</p>
+
+<p>今天，我们随手撕一张铝箔，包个吃剩的三明治，然后扔进垃圾桶。</p>
+
+<p>有意思的是，今天全球铝业的规模，比 19 世纪大了不知多少倍。到处都有铝。</p>
+
+<p>可是，那些给国王做奢华铝盘的手艺人，全都消失了。</p>
+
+<p>现在，没人会因为懂得怎么炼铝，就有护城河。想在铝业赚钱，得有便宜的电和巨大的工业规模。</p>
+
+<p>AI 正在对代码做同样的事。很快，做一款定制软件，就像撕一张铝箔那么普通。甚至连「品味」——这个产品设计师最爱抓住的最后一块阵地——也正在被模型吸收。</p>
+
+<p>说到底，优秀设计师面对客户时在做什么？</p>
+
+<p>我很喜欢一句话：「咨询这门艺术，就是顺走客户的怀表，再告诉他现在几点。」</p>
+
+<p>优秀的设计师无非是问很多问题，弄清客户想要什么，再把它转化成作品。</p>
+
+<p>AI 做这件事，比任何人都强得多。</p>
+
+<h2>他们会把你的奶昔喝光</h2>
+
+<p>那么，趟过这一轮之后，软件生意会变成什么样？</p>
+
+<p>它会很像电商：利润薄得像刀片，竞争无穷无尽，想靠它谋生会很残酷。</p>
+
+<p>现在，大多数创始人以为 vibe coding 不过是独立开发者在第三方平台上托管一堆廉价 SaaS 复刻产品。大家都明白，这种做法会带来无穷无尽的竞争。</p>
+
+<p>但市场还没把这件事算进去：<strong>当 OpenAI、Anthropic 和 Google 建好自己的全栈基础设施，能在后台无缝运行自己生成的软件，会发生什么？</strong></p>
+
+<p>想象一下，Claude 的 Artifacts 长大了，变成安全、可自行托管、能自我修复的企业软件。</p>
+
+<p>过去二十年，SaaS 有个不太好说出口的秘密，也是所有批量收购软件公司的投资逻辑：护城河从来不是代码。</p>
+
+<p>护城河是切换成本、麻烦的数据迁移，以及客户锁定。</p>
+
+<p>这些东西对消费者一点好处都没有。只不过，消费者不像 AI 智能体，他们懒得折腾。</p>
+
+<p>当 AI 能在对话里重做你的产品，还能自动迁移客户的数据库，这条护城河就蒸发了。更糟的是，模型公司掌握着那个输入框。客户甚至还没开始找你，就已经被它们截走了。</p>
+
+<p>软件不会消失。十年后，软件的数量会是今天的十亿倍。</p>
+
+<p>但它正在变成电商和铝箔：一场利润几乎为零的贴身肉搏。只有两类人能例外：拥有廉价算力和巨大规模的巨头，以及少数掌握现实资产、专有网络和分发渠道、不靠 AI 把关也能活下去的企业。</p>
+
+<p>他们在喝你的奶昔。马上就要喝得一滴不剩。</p>
+
+<blockquote>译者注：文中公司案例、数字和预测均为作者的说法，未另作核实。</blockquote>
+
+<footer>中文翻译仅供学习交流，版权归原作者所有。</footer>
+</main>
+</body>
+</html>
