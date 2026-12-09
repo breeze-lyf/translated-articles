@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>别再卖 $1,000 的文件夹 — Luke Pierce</title>
+<style>
+  :root { --bg:#faf9f7; --card:#ffffff; --text:#2b2926; --muted:#6f6a63; --accent:#c2542a; --line:#e8e3dc; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif; line-height:1.9; font-size:17px; }
+  main { max-width:760px; margin:0 auto; padding:56px 24px 96px; }
+  header.meta { border-bottom:2px solid var(--accent); padding-bottom:24px; margin-bottom:40px; }
+  .kicker { color:var(--accent); font-weight:700; font-size:14px; letter-spacing:.12em; text-transform:uppercase; }
+  h1 { font-size:34px; line-height:1.35; margin:12px 0 10px; }
+  .byline { color:var(--muted); font-size:14px; }
+  .byline a { color:var(--accent); text-decoration:none; }
+  h2 { font-size:24px; margin:48px 0 16px; padding-left:14px; border-left:4px solid var(--accent); }
+  h3 { font-size:19px; margin:32px 0 12px; }
+  p { margin:0 0 18px; }
+  strong { color:#111; }
+  blockquote { margin:24px 0; padding:14px 22px; background:#f6f2ec; border-left:4px solid var(--accent); color:#4c4740; }
+  ul,ol { padding-left:1.4em; margin:0 0 18px; }
+  li { margin-bottom:10px; }
+  .pull { font-weight:700; font-size:19px; line-height:1.7; margin:32px 0; padding:18px 24px; background:#f6f2ec; border-left:4px solid var(--accent); }
+  pre { background:#2b2926; color:#f3ede4; padding:18px 22px; border-radius:10px; overflow-x:auto; font-family:"SF Mono",Menlo,Consolas,monospace; font-size:13.5px; line-height:1.75; margin:24px 0; white-space:pre-wrap; }
+  footer { margin-top:64px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+<header class="meta">
+  <div class="kicker">翻译文章 · 07</div>
+  <h1>别再卖 $1,000 的文件夹：从「第二大脑」到上下文层</h1>
+  <p class="byline">作者：Luke Pierce（CEO @boomautomations） ｜ <a href="https://x.com/lukepierceops/status/2130120087738667384">X 原帖</a> ｜ 中文全文翻译</p>
+</header>
+
+<p>如果你给客户搭了一个「公司大脑」，第一现场把他们惊到了——很好。赢就是赢，作为入门项目也不算差。</p>
+
+<p>但做完之后发生了什么？大概什么都没发生，因为没有可以继续盖楼的地基。从 2026 年一季度末走红至今，「第二大脑」从头到尾都是一个创可贴式的方案。</p>
+
+<p>我做了将近 5 年 AI 与自动化落地，服务过近 100 家公司。第二大脑本质上就是一个装了文件和指令的 Claude Project，再往前多走一步而已。你证明不了它替客户省了多少钱；客户一个下午就能自己重搭一遍；等到有人给客户演示了一遍原理的那天，你就会被替换掉，或者听到「我们打算收回自己做」。你的全部价值，建立在潜在客户对 AI 有多无知之上。</p>
+
+<p>我还亲眼看着一些六个月前才开始做「AI 服务」的人，现在开始卖「怎么卖公司大脑」的课程。这基本说明了一切。</p>
+
+<p>顺便说一句，我刚拍了一期完整的拆解视频，包括你到底应该改做什么：<a href="https://www.youtube.com/watch?v=ERCfaPJf5lA">https://www.youtube.com/watch?v=ERCfaPJf5lA</a></p>
+
+<p>这篇文章讲清楚三件事：公司大脑在哪些场景下成立、为什么第二大脑把你封顶在 1000 美元、以及有预算的公司在为什么付 2 万美元以上。</p>
+
+<h2>公司大脑有它的时间和位置</h2>
+
+<p>在合适的公司里，「全公司共享的上下文」非常值钱。Boom Automations 的两个客户说明了它值在哪。</p>
+
+<p>第一家是仓储物流公司。他们在 Airtable、Excel、Dropbox 和 Adobe 里跑着 450 个在途项目，十几个项目经理每人按自己的方式跑流程。没有任何人能从一个地方看到全局。</p>
+
+<p>第二家是一家 15 人、六个部门的住宅建筑商。同一条工程信息要被录进三个不同的系统（这是所有成长期公司的共同特征）。拿地交易躺在一个表格和一个收件箱里，预算与实际的对比只有财务看得见。</p>
+
+<p>这两家公司都有一个巨大的知识问题。他们试过的每一个 AI 工具都返回泛泛而无价值的结果，因为<strong>输入端看不见业务</strong>。一个所有人、所有 AI 工具都从那里取数的单一来源，对他们来说值很多钱。</p>
+
+<p>然而，他们更大层面的运营问题，靠一个 Claude Project 里的文本文件夹、或一个 git 仓库里的 markdown 文件，是治不好的。在那家仓储公司，上下文就长在团队每天干活的那套系统里。AI 读取每一张进来的收据、估价单和发票，SOW（工作说明书）一键生成。那是一个和第二大脑完全不同的项目，也是完全不同的价格。</p>
+
+<h2>为什么第二大脑把你封顶在 $1,000</h2>
+
+<p>这件事我在 X 上调侃了几个月。我的段子是这样的：给一位叫 Lopez 的脊椎按摩师做提案，他开了 17 年诊所，每天正骨 40 个人，前台是他太太。</p>
+
+<p>他的收费表变成 offer.md，谷歌评价变成 customer.md，给客户的提醒短信变成 voice.md，他太太在电话里回答过的每个问题变成 faq.md。然后我教他把文件夹拖进 ChatGPT，收他 5000 美元搭建费，外加每月 500 美元的「文件夹保鲜费」。</p>
+
+<p>这是个段子，但也差不太远。我引用的那条帖子说对了一半：小企业确实试过 ChatGPT，拿到了泛泛的输出，然后放弃了，缺的那块确实是上下文。错的是<strong>拿什么产品去补、以及卖给谁</strong>。</p>
+
+<p>Lopez 医生拿到的是四个文本文件加一次拖拽。他太太照样接每一个电话，提醒照旧发，账照样手工记。那个文件夹描述了他的生意，但运行不了他的生意半分。</p>
+
+<p>这类单子实际成交价在 1000 美元上下，而这个数字永远不会变成 10000 美元。有四个原因。</p>
+
+<p><strong>它就是一个 Claude Project 或一个 git 文件夹。</strong>ChatGPT 有项目和记忆，Claude 有项目。有人给客户演示一遍怎么弄的那天，客户一个下午自己就搭了，你就出局了。在任何一线平台上配置几个连接器，花不了多少功夫。</p>
+
+<p><strong>你证明不了 ROI。</strong>企业主为省回来的小时数、更少的错误、更快的报价、以及「看得见业务里在发生什么」买单。第二大脑回答问题，但上面这些一样都不改。它做的任何事都没有日志，所以当老板问它到底省了多少，你拿不出数字。</p>
+
+<p><strong>它后面没有然后了。</strong>文件夹一交付，项目就结束了。没有第二阶段，没有需要维护的系统，所以月度顾问费里什么都没有。每个月都从零开始。</p>
+
+<p><strong>买错了人。</strong>一个人的小诊所，只有一个文件夹大小的问题，也只有文件夹大小的预算。你的买家决定你的天花板，而你的技术抬不动它。</p>
+
+<p>如果你搭过几个，这些都见过：客户高兴一个星期，你想卖下一个东西却不存在下一个东西，一个月后他们几乎不用了。甚至可能你自己也只知道这一种方案，所以从一开始就没有别的东西可建。</p>
+
+<p>在我走进过的几乎每一家里，人们其实早就知道答案。运营经理知道，前台也知道。工时耗在活本身上——同一条数据录进三个系统、有人追着一个签字、一份报价在收件箱里躺了两天。第二大脑对这些碰都不碰。</p>
+
+<h2>钱在哪里</h2>
+
+<p>钱在年收入 200 万到 5000 万美元的公司里。几乎每一家里，我都看到同样四件事。</p>
+
+<ul>
+<li><strong>信息四散。</strong>SOP 在 Google Drive 或 SharePoint，或者两边都有。客户数据在 CRM 里——除了躺在某人收件箱里的那部分。真正的工作流程活在人的脑子里。</li>
+<li><strong>表格在运营公司。</strong>公司越大表格越多，有时候就摆在一张他们已经付了钱的 ERP 旁边。ERP 说一个数，表格说另一个数，所有人都信表格。</li>
+<li><strong>员工把客户数据粘进个人 AI 账号。</strong>老板什么都看不见，团队之间没有任何复用，那个人离职时，一切跟着走出大门。</li>
+<li><strong>他们试的每个 AI 工具都不顶用。</strong>ChatGPT 和 Copilot 返回泛泛的结果，因为它们不知道定价、不知道客户、不知道这家公司的做事方式。</li>
+</ul>
+
+<p>这些公司已经自己感觉到问题了，所以你不用说服他们问题存在。这是他们付的钱，出自我的定价帖：</p>
+
+<pre>年收入 $2M–$10M：审计 $2K–$5K，
+搭建 $20K–$35K，之后每月 $2,500–$4,000。
+
+年收入 $10M–$50M：搭建 $35K–$75K。</pre>
+
+<p>光审计一项，就比整个第二大脑的单子贵。你用的是同一套技能，只是换了一个买家。</p>
+
+<h2>你该改建什么：上下文层</h2>
+
+<div class="pull">上下文层，是一个用正确 schema 建好的数据库：全公司都在里面干活，每一个 Agent 都从它取数。工作从「整理业务」开始，远在任何 Agent 被开发之前。</div>
+
+<p>你把公司依赖的每一个工具过一遍，决定：吞掉、保留、还是杀掉。活下来的进同一个系统。Agent 在那之后才来，而且每一个都瞄准一个具体的活。</p>
+
+<p>仓储客户是最清晰的例子。我们在一个数据库上给他们建了一套操作系统。每个供应商、每个项目都在里面，用正确的 schema 建了 50 张表。这个数据库就是他们的 Agent 取数的上下文层。有些东西仍然来自系统之外，比如他们的邮箱和 Microsoft Teams，那些是他们保留的工具。Airtable、Excel、Dropbox 和 Adobe 全部退场。</p>
+
+<p>住宅建筑商同理。六个部门的每个人在同一个地方干活，所有 Agent 从同一个数据库和仓库取数。你还能看到每个 Agent 干了什么，这就给了你对每一个 Agent ROI 的可观测性。</p>
+
+<p>它和第二大脑有六个区别。</p>
+
+<ul>
+<li><strong>为谁而建：</strong>第二大脑是一个人的笔记。上下文层是整个团队干活的地方。</li>
+<li><strong>住在哪里：</strong>第二大脑是某人 ChatGPT 里的一个文件夹。上下文层是为这家业务专门设计了 schema 的数据库。</li>
+<li><strong>怎么保鲜：</strong>第二大脑得靠有人记得去更新。上下文层永远新鲜，因为团队本来就在里面干活。</li>
+<li><strong>权限：</strong>第二大脑里，谁有登录谁看全部。上下文层有规则，销售看得到定价，前台看不到工资表。</li>
+<li><strong>然后呢：</strong>第二大脑后面什么都没有。你以后建的每一个 Agent 都从上下文层取数。</li>
+<li><strong>ROI：</strong>第二大脑没法追踪。上下文层上的每个 Agent 都记录自己干了什么，所以每一个都能被度量。</li>
+</ul>
+
+<p>你可能会想：Luke，你在说什么，这不就是第二大脑吗？这个问题问得对。在我列的「中型公司最常见的 17 个需求」清单里，我把这一个叫作<strong>公司大脑</strong>。区别在它底下的工作量。你整理工具、设计数据库、把团队搬进同一个地方、在上面搭无界面（headless）Agent。企业付 2 万美元，买的正是这份工作。</p>
+
+<p>你可能还会想：用一个连接器把 Claude 接上他们的 Google Drive，不就完了。可以这么干，而且大多数时候它就是个创可贴。没人修数据，没人重设计工作，没人看得见 AI 在干什么，而且它现在能读整个网盘里的每一个文件。</p>
+
+<h2>上下文必须绑定到动作上</h2>
+
+<p>检索器只是拼图的一块。有人提问，得到回答，生意照旧。</p>
+
+<p>价值出现在上下文被绑定到<strong>动作</strong>上的时候，而这就是 Agent 的职责。我管它们叫<strong>狙击手 Agent</strong>。每一个都是无界面的：没有聊天窗口，在后台运行，每一个只瞄准一件活。在仓储公司，一个 Agent 读取每一张进来的收据、估价单和发票并建档；另一个一键生成 SOW。在住宅建筑商，每个部门有自己的：一个对照「买地标准」筛选拿地交易，一个把发票和预算科目对账并标记超支。小时数就是从团队盘子里被卸下来的——在那一刻。</p>
+
+<p>每个 Agent 从同一个数据库取数，每次运行都有日志。你对每一个都有可观测性，所以你能给老板看：这个 Agent 读了几张发票、这件事以前手工要多久、这省下了什么。这就把每个 Agent 的 ROI 变成一个老板可以亲自核对的数字。这个数字为你赢得第二阶段，并留住月度顾问费。</p>
+
+<h2>上下文层里放什么，按什么顺序</h2>
+
+<p>建上下文层分四步，每一步都是收钱的工作。Agent 是最后一步。</p>
+
+<ol>
+<li><strong>吞掉、保留、杀掉。</strong>把公司依赖的每个工具、每张表格、每个收件箱画出来，逐一分类。「吞掉」= 新系统接管该工具的职责，订阅取消；「保留」= 工具留下并被接进来，比如邮箱、Microsoft Teams 或财务软件；「杀掉」= 没人需要它。</li>
+<li><strong>一个数据库，正确的 schema。</strong>围绕这家公司的实际运转方式设计数据模型：每个供应商、每个项目、每个客户、每个工程一条记录。数据迁入时同步清洗，因为脏数据会给你一个「自信地错着」的 AI。公司大量运转方式没有落过纸面，所以要去采访真正干活的人。这一步常常是整个搭建里最大的块头。</li>
+<li><strong>全团队搬进同一个地方。</strong>每个部门迁入系统，迁一个，撤一个旧工具。同时给团队配公司 AI 账号，让他们停止把客户数据粘进个人账号。当所有人都在同一个地方干活，数据自动保鲜，不需要谁去更新文件。</li>
+<li><strong>狙击手 Agent。</strong>最后再建。每一个都无界面、只瞄准一件活、从同一个数据库和仓库取数。在关键步骤上放人工审批，每一次运行都记日志。企业主对把决定交给 AI 很紧张，而这些审批点常常就是你拿下这一单的原因。</li>
+</ol>
+
+<h2>怎么卖</h2>
+
+<p>别对客户说「上下文层」，那是我们的行话。他们的真实感受是：付了 ChatGPT 的席位费，试了 Copilot，结果没有一样东西懂他们的生意。在需求调研电话上，问他们试过什么、为什么没坚持下来，然后<strong>用他们自己的话</strong>讲回去。</p>
+
+<ul>
+<li><strong>从审计开始。</strong>收 $2K–$5K，这样你至少知道自己要走进一个什么局面。</li>
+<li><strong>第一阶段按「搭建」定价卖。</strong>在 $2M–$10M 的公司，视数据有多乱、要接多少系统，收 $20K–$35K。</li>
+<li><strong>报一个具体的数字。</strong>$27,400 看起来是你认真勘察过的，$25,000 看起来是你拍的。</li>
+<li><strong>把第二阶段提前排好。</strong>之后每个 Agent 和自动化都跑在上下文层上。我的一位会员在为一家屋顶公司建完第一阶段的运营地基后，拿下了 $15K 的第二阶段。</li>
+<li><strong>要求维护合同。</strong>这个体量下是每月 $2,500–$4,000，按年报价、可按月付。生意一直在变，所以每个月都该有实事发生。</li>
+</ul>
+
+<p>留住顾问费的数字，是客户团队里<strong>每周有多少人在用</strong>。团队在用，老板就永远不会质疑那张发票。追踪它、训练团队、把数字亮给老板。</p>
+
+<h2>别再卖 $1,000 的文件夹了</h2>
+
+<div class="pull">去卖那家公司的每一个 AI 工具都要跑在上面的那一层，然后为它之后的每一个阶段收钱。</div>
+
+<p>完整视频里我把这一切逐步拆开了：<a href="https://www.youtube.com/watch?v=ERCfaPJf5lA">https://www.youtube.com/watch?v=ERCfaPJf5lA</a></p>
+
+<footer>中文翻译仅供学习交流，版权归原作者所有。数据：342 赞 · 22 转发 · 19 回复（截至翻译时）</footer>
+</main>
+</body>
+</html>
