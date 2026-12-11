@@ -25,140 +25,320 @@
   pre { background:#2b2926; color:#f3ede4; padding:18px 22px; border-radius:10px; overflow-x:auto; font-family:"SF Mono",Menlo,Consolas,monospace; font-size:13.5px; line-height:1.75; margin:24px 0; white-space:pre-wrap; }
   footer { margin-top:64px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
 </style>
+<script>try{var m=localStorage.getItem('tr-mode');if(m!=='bi'&&m!=='en')m='zh';document.documentElement.setAttribute('data-mode',m);}catch(e){document.documentElement.setAttribute('data-mode','zh');}</script>
+<link rel="stylesheet" href="bi.css">
 </head>
 <body>
 <main>
 <header class="meta">
   <div class="kicker">翻译文章 · 06</div>
-  <h1>好文章只有你能写：有用、清晰、属于你</h1>
+  <h1><span class="zh">好文章只有你能写：有用、清晰、属于你</span><span class="en">Good writing is something only you can write</span></h1>
   <p class="byline">作者：Addy Osmani（Claude Code @anthropicai） ｜ <a href="https://x.com/addyosmani/status/2130198795678015606">X 原帖</a> ｜ 中文全文翻译</p>
 </header>
 
-<p>好文章是<strong>只有你才能写出来</strong>的东西：你的视角、你的经历、你对某件事的热情。如果没有这些，AI Agent 再怎么打磨也救不了它。</p>
+<figure class="hero-img"><img src="img/06-01.jpg" alt="原文题图" loading="lazy"></figure>
 
-<p>写作从根本上说，是一项人类的努力。</p>
+<div class="bi">
+<p class="en">Good writing is something only you can write: your perspective, your experiences, your passion for something. If you don't have these, no amount of polish from agents will save it.</p>
+<p class="zh">好文章是<strong>只有你才能写出来</strong>的东西：你的视角、你的经历、你对某件事的热情。如果没有这些，AI Agent 再怎么打磨也救不了它。</p>
+</div>
 
-<p>我们可以用工具和 AI Agent 来帮忙，但重要的部分永远是你自己的。当我开始在自己的写作里用 Agent 时，我很依赖它们做构思和列提纲。然后我把它们当作一个对抗型编辑，指出草稿哪里可以改进，再当技术审校。后来模型变好了，我试过让它们全文生成。效果还行。但如果你本身没有什么独一无二的东西要说，Agent 帮不上忙：</p>
+<div class="bi">
+<p class="en">Writing is fundamentally a human endeavor.</p>
+<p class="zh">写作从根本上说，是一项人类的努力。</p>
+</div>
 
-<p>如果你有一个空闲的下午，让 Claude 写一篇「什么造就好写作」的文章，你会得到一篇干净、语法正确的回应。另一个人问同样的问题，得到的也差不多。如果你贡献的只是那句提示词，你的内容就跟别人的没有任何区别。一篇真正吸引人的文章，是只有你才能写出来的东西。</p>
+<div class="bi">
+<p class="en">We can use tools and AI agents to help, but the important parts are always yours. When I started using agents for my own writing, I leaned on them heavily for ideation and outlining. Then I used them as an adversarial editor, to tell me where a draft could improve, and as a technical reviewer. Later, when the models got better, I tried them for full generation. It was okay. But unless you have something unique to actually say, agents won't help:</p>
+<p class="zh">我们可以用工具和 AI Agent 来帮忙，但重要的部分永远是你自己的。当我开始在自己的写作里用 Agent 时，我很依赖它们做构思和列提纲。然后我把它们当作一个对抗型编辑，指出草稿哪里可以改进，再当技术审校。后来模型变好了，我试过让它们全文生成。效果还行。但如果你本身没有什么独一无二的东西要说，Agent 帮不上忙：</p>
+</div>
 
-<p>我觉得真正让人感觉是人类写的全文生成，还有一段路。模型在不断进步，它们的文笔也在进步（Opus 5.5 和它的伙伴们你已经见过了），但今天你仍然能从中看到 AI 的痕迹。这不是说它没有显著变好。它变好了。但人类读者仍然能捕捉到某些词或句式，读起来就是不那么对味。</p>
+<div class="bi">
+<p class="en">If you had an empty afternoon, you could ask Claude to write an essay on what makes good writing, and you would get a clean, grammatically correct response. Someone else who asks the same question would get much the same response. If all you contribute is the prompt, your content is no different than anyone else's. A compelling article is something only you can write.</p>
+<p class="zh">如果你有一个空闲的下午，让 Claude 写一篇「什么造就好写作」的文章，你会得到一篇干净、语法正确的回应。另一个人问同样的问题，得到的也差不多。如果你贡献的只是那句提示词，你的内容就跟别人的没有任何区别。一篇真正吸引人的文章，是只有你才能写出来的东西。</p>
+</div>
 
-<p>今年我花了大量时间尝试让 Agent 写得更好（无论是通过模型、skills、上下文还是提示词），让我意外的是：<strong>写作里机械的部分反而是最容易的。</strong></p>
+<div class="bi">
+<p class="en">I think full generation in a way that really feels human is still a way off. The models keep improving and so does their writing (as you've seen with Opus 5.5 and friends), but you still see AI patterns in it today. That doesn't mean it hasn't gotten significantly better. It has. But a human reader can still pick up certain words or sentence constructions that don't quite land the way they ought.</p>
+<p class="zh">我觉得真正让人感觉是人类写的全文生成，还有一段路。模型在不断进步，它们的文笔也在进步（Opus 5.5 和它的伙伴们你已经见过了），但今天你仍然能从中看到 AI 的痕迹。这不是说它没有显著变好。它变好了。但人类读者仍然能捕捉到某些词或句式，读起来就是不那么对味。</p>
+</div>
 
-<p>我可以让模型「把草稿改得不那么正式」、「为更资深的专家重写」、或者「用 ASD-STE100（简明技术英语）来写」，一分钟内就能拿到一个像样的版本。难的是模型做不到的部分：捕捉你的亲身经历是什么、你测量到的数字、你搞砸过的事、你愿意在公开场合捍卫的信念。没有这些，你的句子写得很好，但没有意义。</p>
+<div class="bi">
+<p class="en">This year I've also spent a lot of my time trying to get agents to write better (whether it's with models/skills/context/prompts), and what surprised me is that the mechanical part of writing is the easiest.</p>
+<p class="zh">今年我花了大量时间尝试让 Agent 写得更好（无论是通过模型、skills、上下文还是提示词），让我意外的是：<strong>写作里机械的部分反而是最容易的。</strong></p>
+</div>
 
-<p>我至今仍然把 AI 当协作者频繁使用。它帮我想清楚我的视角是什么、收集并综合研究、把一个宽泛的话题打磨成一个我能论证的观点、以及帮我起头，让我不用对着一张白纸发呆。但说到底，最后还是需要一个人类来为黏土塑形。</p>
+<div class="bi">
+<p class="en">I can tell a model to "make a draft less formal", "rewrite it for someone who's a deeper expert", or "write in ASD-STE100 (Simplified Technical English)" and I'll have a decent version in a minute. The hard part is the stuff a model can't do: capture what your personal experience was, the numbers you measured, the things you messed up, the beliefs you're willing to defend in public. Without that, your sentences are well written but meaningless.</p>
+<p class="zh">我可以让模型「把草稿改得不那么正式」、「为更资深的专家重写」、或者「用 ASD-STE100（简明技术英语）来写」，一分钟内就能拿到一个像样的版本。难的是模型做不到的部分：捕捉你的亲身经历是什么、你测量到的数字、你搞砸过的事、你愿意在公开场合捍卫的信念。没有这些，你的句子写得很好，但没有意义。</p>
+</div>
 
-<p>AI 没法告诉你你在为谁写作、你怎么想、以及别人为什么应该读你的文章。最后我认为，好写作是<strong>有用的、清晰的、属于你的</strong>——而这三者里，只有最后一样是模型够不到的。</p>
+<div class="bi">
+<p class="en">I still use AI as a collaborator constantly. It helps me figure out what my perspective is, gather and synthesize research, refine a broad topic into something I can argue, and get started so I'm not looking at a blank page. But at the end of the day, you still need a human to shape the final clay.</p>
+<p class="zh">我至今仍然把 AI 当协作者频繁使用。它帮我想清楚我的视角是什么、收集并综合研究、把一个宽泛的话题打磨成一个我能论证的观点、以及帮我起头，让我不用对着一张白纸发呆。但说到底，最后还是需要一个人类来为黏土塑形。</p>
+</div>
 
-<h2>有用</h2>
+<div class="bi">
+<p class="en">AI can't tell you who you're writing for, what you think, or why people should read your article. In the end, I think good writing is useful, clear, and yours, and only the last of those is out of reach for a model.</p>
+<p class="zh">AI 没法告诉你你在为谁写作、你怎么想、以及别人为什么应该读你的文章。最后我认为，好写作是<strong>有用的、清晰的、属于你的</strong>——而这三者里，只有最后一样是模型够不到的。</p>
+</div>
 
-<p>为你能想象出的<strong>一个人</strong>而写。一篇由你写出的、面向特定读者的文章：特定的那群人、在他们人生的特定阶段、处于特定的角色。</p>
+<h2><span class="en">Useful</span><span class="zh">有用</span></h2>
 
-<p>可能是那个写了三年软件、如今怀疑自己跟 AI 时代跟得够不够紧的工程师。也可能是当初那个觉得自己的文笔永远好到没法让别人认真对待的你。</p>
+<div class="bi">
+<p class="en">Write for one person you can picture. A piece written by you, to a specific audience: a specific set of people, at a specific point in their lives, in a specific set of roles.</p>
+<p class="zh">为你能想象出的<strong>一个人</strong>而写。一篇由你写出的、面向特定读者的文章：特定的那群人、在他们人生的特定阶段、处于特定的角色。</p>
+</div>
 
-<p>这不是假设：此时此刻，你正在写作。所以你在做决定。解释这些东西的最好方式是什么？我该用哪些词？该从哪里开始？这个玩笑成立吗？当你写给「所有人」时，所有这些决定都会变软。结果是你帮到了钟形曲线一端那个需要清晰讲解的人，却让另一端那个早已懂这些、正在等更微妙东西的人失望。</p>
+<div class="bi">
+<p class="en">It might be the engineer who's been writing software for three years and now wonders if they're keeping up well enough with AI. It might be you, back when you thought that you'd never write well enough for others to take your words seriously.</p>
+<p class="zh">可能是那个写了三年软件、如今怀疑自己跟 AI 时代跟得够不够紧的工程师。也可能是当初那个觉得自己的文笔永远好到没法让别人认真对待的你。</p>
+</div>
 
-<p>带着明确的方向写作，能帮你自己和你的读者看清，你到底要落点在哪。</p>
+<div class="bi">
+<p class="en">This is not hypothetical: you are, right now, writing. So you're making decisions. What's the best way to explain this stuff? What words should I use? Where should I start? Does this joke land? All these decisions get softer when you write to everyone. You end up helping someone at one end of the bell curve who needs clarity while frustrating someone at the other end who knows all that stuff already and is missing something subtler.</p>
+<p class="zh">这不是假设：此时此刻，你正在写作。所以你在做决定。解释这些东西的最好方式是什么？我该用哪些词？该从哪里开始？这个玩笑成立吗？当你写给「所有人」时，所有这些决定都会变软。结果是你帮到了钟形曲线一端那个需要清晰讲解的人，却让另一端那个早已懂这些、正在等更微妙东西的人失望。</p>
+</div>
 
-<p>知道了读者是谁，接下来想清楚他们<strong>带着什么</strong>。读者坐下来读你的文章时，脑子里已经装着一些东西。有些是对的，有些过时了需要替换，还有些是误解，正是你写这篇文章要去纠正的。</p>
+<div class="bi">
+<p class="en">Writing with deliberate direction helps you, and helps your reader, see which part you need to land on.</p>
+<p class="zh">带着明确的方向写作，能帮你自己和你的读者看清，你到底要落点在哪。</p>
+</div>
 
-<div class="pull">你永远在回答两个问题：读者已经有什么背景，以及——更关键的是——他们需要什么背景？文章就活在这两者之间的缝隙里。</div>
+<div class="bi">
+<p class="en">Once you know who they are, work out what they bring. The reader has something in their head as they sit down to read. Some of it's correct, some of it's stale and needs replacing, and some of it's a misconception that you're writing to correct.</p>
+<p class="zh">知道了读者是谁，接下来想清楚他们<strong>带着什么</strong>。读者坐下来读你的文章时，脑子里已经装着一些东西。有些是对的，有些过时了需要替换，还有些是误解，正是你写这篇文章要去纠正的。</p>
+</div>
 
-<p>技术类作者在初稿里最常见的失败就发生在这里：他们从自己想回答的问题直接跳到自己想给出的答案，完全跳过了读者实际已经知道什么。</p>
+<div class="bi">
+<div class="pull"><p class="en">You're always answering two questions: what context does the reader already have, and, crucially, what context do they need?</p><p class="zh">你永远在回答两个问题：读者已经有什么背景，以及——更关键的是——他们需要什么背景？文章就活在这两者之间的缝隙里。</p></div>
+</div>
 
-<p>你的文章应该围绕<strong>一件事</strong>，用一句话说出来，最好放在靠近开头的地方。</p>
+<div class="bi">
+<p class="en">The piece lives in the gap between those. This is the main place writers of technical material fail in a first draft. They go straight from the question they want to answer to the answer they want to give, completely skipping what the reader actually knows already.</p>
+<p class="zh">技术类作者在初稿里最常见的失败就发生在这里：他们从自己想回答的问题直接跳到自己想给出的答案，完全跳过了读者实际已经知道什么。</p>
+</div>
 
-<p>（即便现在，你可能也会感到内心一阵抽动：「我应该先讲大局再进细节。」坚持住。）并且，要用一种别人可以合理反驳的方式说出来。这就是「主题」和「主张」的区别。主题让你把知道的一切都聊一遍，然后慢慢漂移。主张则逼你去说服。</p>
+<div class="bi">
+<p class="en">Your piece should center on a single thing, stated in a sentence, ideally somewhere close to the beginning.</p>
+<p class="zh">你的文章应该围绕<strong>一件事</strong>，用一句话说出来，最好放在靠近开头的地方。</p>
+</div>
 
-<blockquote>每一篇成功的非虚构作品，都应该留给读者一个他此前没有的、令人心头一动的想法。不是两个，也不是五个，就一个。—— William Zinsser《On Writing Well》</blockquote>
+<div class="bi">
+<p class="en">(Even now you may feel an internal twitch that says "I should start with the bigger picture before getting down to specifics." Stick with it anyway.) And state it in a way someone could reasonably argue with. That's the difference between a subject and a claim. A subject lets you talk about everything you know, and you slowly drift. A claim makes you persuade.</p>
+<p class="zh">（即便现在，你可能也会感到内心一阵抽动：「我应该先讲大局再进细节。」坚持住。）并且，要用一种别人可以合理反驳的方式说出来。这就是「主题」和「主张」的区别。主题让你把知道的一切都聊一遍，然后慢慢漂移。主张则逼你去说服。</p>
+</div>
 
-<p>这个主张应该是<strong>只有你能提出</strong>的。我有一个检查段落的标尺。问自己：「这段能不能原样复制进别人写的同主题文章里？」如果答案是能，那无论写得多好，它都是废话。把它删到只剩下独特的、原创的、值得读的部分：你的测量、你的轶事、你的反驳、你的改主意。</p>
+<div class="bi">
+<blockquote class="en">Every successful piece of nonfiction should leave the reader with one provocative thought that he or she didn't have before. Not two thoughts, or five, just one. - William Zinsser, On Writing Well</blockquote>
+<blockquote class="zh">每一篇成功的非虚构作品，都应该留给读者一个他此前没有的、令人心头一动的想法。不是两个，也不是五个，就一个。—— William Zinsser《On Writing Well》</blockquote>
+</div>
 
-<p>如果整篇初稿都是废话，那你面对的是<strong>内容问题</strong>，不是写作问题。每个句子都要挣得自己的位置。</p>
+<div class="bi">
+<p class="en">The claim should be one only you could make. I have a rubric for checking my paragraphs. Ask yourself: "could I copy and paste this paragraph into someone else's article about the same topic?" If the answer is yes, no matter how well written, it's fluff. Trim it down to the unique, original, worth-reading parts: your measurement, your anecdote, your counterargument, your change of mind.</p>
+<p class="zh">这个主张应该是<strong>只有你能提出</strong>的。我有一个检查段落的标尺。问自己：「这段能不能原样复制进别人写的同主题文章里？」如果答案是能，那无论写得多好，它都是废话。把它删到只剩下独特的、原创的、值得读的部分：你的测量、你的轶事、你的反驳、你的改主意。</p>
+</div>
 
-<p>大多数时候，废话不是因为内容太少，而是因为作者认定这篇文章必须比核心洞见更长，或者作者在模仿某种见过的公式（想想那些根本不是引言的引言、根本没在收尾的结尾）。删掉废话；写一篇又短又好的文章，胜过又长又闷的一篇。</p>
+<div class="bi">
+<p class="en">If your entire draft is fluff, you have a content problem, not a writing problem. Every sentence needs to earn its place.</p>
+<p class="zh">如果整篇初稿都是废话，那你面对的是<strong>内容问题</strong>，不是写作问题。每个句子都要挣得自己的位置。</p>
+</div>
 
-<h2>清晰</h2>
+<div class="bi">
+<p class="en">Most of the time, fluff isn't a matter of too little content; it's a matter of the writer deciding the piece needs to be longer than the core insight, or the writer imitating some formula they've seen (think intro paragraphs that aren't intros, concluding paragraphs that don't conclude). Trim the fluff; you're better off writing a short, great piece than a long, boring one.</p>
+<p class="zh">大多数时候，废话不是因为内容太少，而是因为作者认定这篇文章必须比核心洞见更长，或者作者在模仿某种见过的公式（想想那些根本不是引言的引言、根本没在收尾的结尾）。删掉废话；写一篇又短又好的文章，胜过又长又闷的一篇。</p>
+</div>
 
-<p>要具体。你可能是错的，但你不能是<strong>无法验证的</strong>。</p>
+<h2><span class="en">Clear</span><span class="zh">清晰</span></h2>
 
-<blockquote>宁用具体的词，不用笼统的词；宁用确定的词，不用含糊的词；宁用实在的词，不用抽象的词。—— Strunk &amp; White《The Elements of Style》</blockquote>
+<div class="bi">
+<p class="en">Be specific. You might be wrong, but you can't be unverifiable.</p>
+<p class="zh">要具体。你可能是错的，但你不能是<strong>无法验证的</strong>。</p>
+</div>
 
-<p>也别靠「研究表明」或「专家认为」。当你这样说时，你让读者去信任一个他们根本看不见的来源。你要么具体并给出出处，要么告诉读者这是你个人的看法。同样，在提到人的时候也要具体。比如，「发布延期了」是一件发生了的事；「我让发布延期了，因为我低估了迁移要花的时间」是一个有理由、有担当的人。</p>
+<div class="bi">
+<blockquote class="en">Prefer the specific to the general, the definite to the vague, the concrete to the abstract - Strunk & White, The Elements of Style</blockquote>
+<blockquote class="zh">宁用具体的词，不用笼统的词；宁用确定的词，不用含糊的词；宁用实在的词，不用抽象的词。—— Strunk &amp; White《The Elements of Style》</blockquote>
+</div>
 
-<p>如果找不到可以指认的具体的人，就用「你」。它让你直接把读者拉进来。</p>
+<div class="bi">
+<p class="en">Don't lean on "studies show" or "experts agree" either. When you do this, you make the reader trust a source they can't really see. You should either be specific and cite a source or tell your reader it's what you think personally. Similarly, you should be specific when you're referring to humans in situations. For example, "the release slipped" is something that happened. "I slipped the release because I underestimated how much time the migration would take" is a person with reasons and accountability.</p>
+<p class="zh">也别靠「研究表明」或「专家认为」。当你这样说时，你让读者去信任一个他们根本看不见的来源。你要么具体并给出出处，要么告诉读者这是你个人的看法。同样，在提到人的时候也要具体。比如，「发布延期了」是一件发生了的事；「我让发布延期了，因为我低估了迁移要花的时间」是一个有理由、有担当的人。</p>
+</div>
 
-<p><strong>用平实的词，拆开长句。</strong></p>
+<div class="bi">
+<p class="en">If there's no specific person who can be identified, use the word "you." It makes you engage the reader directly.</p>
+<p class="zh">如果找不到可以指认的具体的人，就用「你」。它让你直接把读者拉进来。</p>
+</div>
 
-<p>短词和单一句意的句子，比表达多个意思的长词长句更好读。简单的风格是彻底思考的结果。华丽的文笔往往说明作者还没想清楚自己到底要说什么。</p>
+<div class="bi">
+<p class="en">Use the plain word, and break the long sentence.</p>
+<p class="zh"><strong>用平实的词，拆开长句。</strong></p>
+</div>
 
-<blockquote>能用短词的地方，绝不用长词。—— George Orwell《Politics and the English Language》</blockquote>
+<div class="bi">
+<p class="en">Short words and single-idea sentences read more easily than long words and sentences that express more than one idea. A simple style is the result of thorough thinking. Ornate prose often indicates that the writer still doesn't have a clear picture of what they are trying to say.</p>
+<p class="zh">短词和单一句意的句子，比表达多个意思的长词长句更好读。简单的风格是彻底思考的结果。华丽的文笔往往说明作者还没想清楚自己到底要说什么。</p>
+</div>
 
-<p>也别用花哨的比喻。「系统的结缔组织」「承重的假设」，这些是绕着弯说一件可以直说的话。「关键的」「决定性的」「变革性的」几乎没用。它们说的是「这东西很重要」，而不是说到底发生了什么。多重要，让读者自己判断。</p>
+<div class="bi">
+<blockquote class="en">Never use a long word where a short one will do - George Orwell, Politics and the English Language</blockquote>
+<blockquote class="zh">能用短词的地方，绝不用长词。—— George Orwell《Politics and the English Language》</blockquote>
+</div>
 
-<p>修改时，把每一处你怀疑可能是多余的文字都标出来。然后想想，没有它文章是否依然成立。成立，就删掉。</p>
+<div class="bi">
+<p class="en">Don't use fancy metaphor either. "The connective tissue of the system." "A load-bearing assumption." These are convoluted ways of saying something that can be said simply. "Crucial," "pivotal," and "transformative" are close to useless. They say "this thing is important" rather than saying what happens. Let the reader decide how important it is.</p>
+<p class="zh">也别用花哨的比喻。「系统的结缔组织」「承重的假设」，这些是绕着弯说一件可以直说的话。「关键的」「决定性的」「变革性的」几乎没用。它们说的是「这东西很重要」，而不是说到底发生了什么。多重要，让读者自己判断。</p>
+</div>
 
-<p>模糊限定词（hedges）可以用，但要克制。把每一个「大概」和「我觉得」都删光，文章会读起来像没有人写的。有些含糊是作者对自己的主张心里没底；那种要删。如果作者真的不确定，就留着。</p>
+<div class="bi">
+<p class="en">When editing, flag every passage that you suspect might be superfluous. Then consider whether the piece still works without it.</p>
+<p class="zh">修改时，把每一处你怀疑可能是多余的文字都标出来。然后想想，没有它文章是否依然成立。成立，就删掉。</p>
+</div>
 
-<p>小心<strong>两个不完整的句子并排出现</strong>。比如：「基准测试已经饱和。模型在生产环境里仍然失败。」</p>
+<div class="bi">
+<p class="en">If it does, remove it. Hedges are okay, but use them sparingly. Eliminating every "probably" and "I think" makes writing read as though it was written by no one. Some hedging is a sign the writer is uneasy about a claim; eliminate it. If the writer is genuinely unsure, leave it in.</p>
+<p class="zh">模糊限定词（hedges）可以用，但要克制。把每一个「大概」和「我觉得」都删光，文章会读起来像没有人写的。有些含糊是作者对自己的主张心里没底；那种要删。如果作者真的不确定，就留着。</p>
+</div>
 
-<p>快速一扫，这读起来像论证。但它在论证什么？什么是因，什么是果？说不清。试着在两句之间塞一个词：「因为」「尽管」「所以」。如果必须靠你编出一个关系才成立，那就说明本来没有关系。这里「尽管」成立。加上它，你得到了一个别人可以真的去验证的东西：基准测试已经不再追踪实际发布的东西了。</p>
+<div class="bi">
+<p class="en">Watch out for two incomplete sentences sitting next to each other. e.g. "The benchmark is saturated. The model still fails in production."</p>
+<p class="zh">小心<strong>两个不完整的句子并排出现</strong>。比如：「基准测试已经饱和。模型在生产环境里仍然失败。」</p>
+</div>
 
-<p>你在其他类型的 AI 文本里也会看到同样的伪推理，而且你可能已经对「不是 X，而是 Y」、三段式排比和过度泛泛的断言感到眼熟。它们最终呈现的是一种你并没有真正做出的论证的样子，而这恰恰是读者在读「Agent 写的、人类连编辑都懒得编辑」的文字时，最先注意到的东西之一。</p>
+<div class="bi">
+<p class="en">On a fast scan, it reads as an argument. But what is it arguing? What causes what? It's impossible to tell. Try to wedge a word between them: "because," "although," "so." If it doesn't work without you making up the relationship, there isn't a relationship. In this case "although" works. Put it in and you've got something somebody could go and test: the benchmark isn't tracking what ships anymore.</p>
+<p class="zh">快速一扫，这读起来像论证。但它在论证什么？什么是因，什么是果？说不清。试着在两句之间塞一个词：「因为」「尽管」「所以」。如果必须靠你编出一个关系才成立，那就说明本来没有关系。这里「尽管」成立。加上它，你得到了一个别人可以真的去验证的东西：基准测试已经不再追踪实际发布的东西了。</p>
+</div>
 
-<h2>属于你</h2>
+<div class="bi">
+<p class="en">You'll see the same fake reasoning in other kinds of AI-written text and are probably used to "It's not X, it's Y", lists of three and overly generic claims. These end up having the look of an argument you're not actually making and happens to be one of the first things that can catch a reader's eye when reading something an agent wrote, but a human didn't take time to even edit.</p>
+<p class="zh">你在其他类型的 AI 文本里也会看到同样的伪推理，而且你可能已经对「不是 X，而是 Y」、三段式排比和过度泛泛的断言感到眼熟。它们最终呈现的是一种你并没有真正做出的论证的样子，而这恰恰是读者在读「Agent 写的、人类连编辑都懒得编辑」的文字时，最先注意到的东西之一。</p>
+</div>
 
-<p>人们想读的是<strong>观点</strong>，尤其是有充分依据的观点。亮出立场。</p>
+<h2><span class="en">Yours</span><span class="zh">属于你</span></h2>
 
-<p>你对这些话题到底是什么感觉？如果你两面讨好，你的读者会看穿并且走开。所以告诉他们你的立场是什么。也可以指出你带着什么偏见、有什么疑虑或未解决的问题。然后你可以去找最好的反方论据，或者干脆让步。</p>
+<div class="bi">
+<p class="en">People want to read opinions, especially well informed ones. Take a stance.</p>
+<p class="zh">人们想读的是<strong>观点</strong>，尤其是有充分依据的观点。亮出立场。</p>
+</div>
 
-<div class="pull">像说话一样写。把你的文章读出声。如果这句话你不会在午餐时对同事说，就不要写出来。</div>
+<div class="bi">
+<p class="en">How do you really feel about topics? If you play both sides your audience is going to see through that and shy away. So tell them what your position is. It's okay to point out any bias you have as well as any doubts or unresolved questions you have. You can then look for the best counter-argument or cede the point.</p>
+<p class="zh">你对这些话题到底是什么感觉？如果你两面讨好，你的读者会看穿并且走开。所以告诉他们你的立场是什么。也可以指出你带着什么偏见、有什么疑虑或未解决的问题。然后你可以去找最好的反方论据，或者干脆让步。</p>
+</div>
 
-<p>所以缩写可以用，「但是」可以放在句首，第一人称可以用：写作是两个人的交易。藏起其中一个人，等于扔掉一半的潜力。</p>
+<div class="bi">
+<div class="pull"><p class="en">Write like you speak. Read your writing aloud. If you wouldn't say it to your peer over lunch, don't write it.</p><p class="zh">像说话一样写。把你的文章读出声。如果这句话你不会在午餐时对同事说，就不要写出来。</p></div>
+</div>
 
-<blockquote>你在书面里绝不说任何你在谈话里说不出口的话。—— William Zinsser《On Writing Well》</blockquote>
+<div class="bi">
+<p class="en">That's why it's okay to use contractions, "but" at the beginning of a sentence, first person: writing is a two-person transaction. Hiding one of the people throws away half the potential.</p>
+<p class="zh">所以缩写可以用，「但是」可以放在句首，第一人称可以用：写作是两个人的交易。藏起其中一个人，等于扔掉一半的潜力。</p>
+</div>
 
-<p>也别表演。不要装博学、不要假谦虚、不要故意粗糙、也不要装深沉。</p>
+<div class="bi">
+<blockquote class="en">Never say anything in writing that you wouldn't comfortably say in conversation. - William Zinsser, On Writing Well</blockquote>
+<blockquote class="zh">你在书面里绝不说任何你在谈话里说不出口的话。—— William Zinsser《On Writing Well》</blockquote>
+</div>
 
-<h2>成稿</h2>
+<div class="bi">
+<p class="en">Don't perform, either. No affectation of false erudition, false humility, roughness, or studiedness.</p>
+<p class="zh">也别表演。不要装博学、不要假谦虚、不要故意粗糙、也不要装深沉。</p>
+</div>
 
-<p>用第一个句子去<strong>邀请</strong>第二个。有效的开头常常是一个惊人的事实、一段场景描写、一个数字、一个挑衅性的主张，或者一个引路的提问。给主题下定义或解释你的写作意图，是不行的。</p>
+<h2><span class="en">Making it</span><span class="zh">成稿</span></h2>
 
-<p>从这里开始，每一段都必须为下一段正名。它应该是上一个问题的答案，或下一个问题的铺垫。检验的办法：盖住你的文章，看自己能不能猜出下一步。如果你的所有结构都是标题驱动的，那你写的是清单，不是文章。</p>
+<div class="bi">
+<p class="en">Use the first sentence to invite the second. Effective openings are often a startling fact, a scene-setting description, a number, a provocative claim, or a leading question. A definition of the topic or an explanation of your intent will not work.</p>
+<p class="zh">用第一个句子去<strong>邀请</strong>第二个。有效的开头常常是一个惊人的事实、一段场景描写、一个数字、一个挑衅性的主张，或者一个引路的提问。给主题下定义或解释你的写作意图，是不行的。</p>
+</div>
 
-<p>想法说完就停。糟糕的结尾，常常是因为作者回头去总结一长串「要避免、要警惕、要留意」的事项；有时是因为作者在找一句聪明、可被引用的收尾句。好的结尾，往往是作者回到文章里一个具体的点，指出它为什么依然成立，然后停笔。它可能显得突兀、不完整，但那好过含糊的、俗套的乐观。</p>
+<div class="bi">
+<p class="en">From there, each paragraph must justify the next. It should be the answer to the previous question or the setup for the next. To check, cover your writing and see if you can predict the next step. If all your structure is driven by your headings, you've written a list, not an essay.</p>
+<p class="zh">从这里开始，每一段都必须为下一段正名。它应该是上一个问题的答案，或下一个问题的铺垫。检验的办法：盖住你的文章，看自己能不能猜出下一步。如果你的所有结构都是标题驱动的，那你写的是清单，不是文章。</p>
+</div>
 
-<p><strong>重写是重新组织，不是磨平。</strong>重写是把第三段挪到第一段，删掉初稿里你最得意的那部分，找到埋在你写出的句子底下那句真正的句子。磨平——把一句粗糙而真实的句子编辑成一句无聊的句子、把草稿里有趣的部分抛光抛掉——不是重写。但也别只顾砍。只被删削过的文字正确而冰冷。砍完之后，把生活气、把俏皮话、把那个你可能剪掉的画面放回去。</p>
+<div class="bi">
+<p class="en">End when the thought is complete. Often bad endings are because the author is returning to summarize a laundry list of things to avoid, be wary of, or be aware of. Other times, it's because the writer is looking for a clever, quotable last line. Good endings often have the author returning to a concrete point from the article, pointing out what remains relevant, and stopping. It might feel abrupt and incomplete, but that's better than vague, corny optimism.</p>
+<p class="zh">想法说完就停。糟糕的结尾，常常是因为作者回头去总结一长串「要避免、要警惕、要留意」的事项；有时是因为作者在找一句聪明、可被引用的收尾句。好的结尾，往往是作者回到文章里一个具体的点，指出它为什么依然成立，然后停笔。它可能显得突兀、不完整，但那好过含糊的、俗套的乐观。</p>
+</div>
 
-<blockquote>重写是好写作的本质：胜负在此分晓。—— William Zinsser《On Writing Well》</blockquote>
+<div class="bi">
+<p class="en">Rewriting is reorganizing, not smoothing. Rewriting is moving the third paragraph to the first, deleting the most prideful part of your first draft, and finding the real sentence that's buried in your written one. Smoothing, editing a rough, real sentence into a boring one and polishing away the interesting part of your draft, is not rewriting. Don't just chop, though. Writing that's only been pared down is correct but cold. After you cut, put back the life, the quip, or the picture you might have trimmed.</p>
+<p class="zh"><strong>重写是重新组织，不是磨平。</strong>重写是把第三段挪到第一段，删掉初稿里你最得意的那部分，找到埋在你写出的句子底下那句真正的句子。磨平——把一句粗糙而真实的句子编辑成一句无聊的句子、把草稿里有趣的部分抛光抛掉——不是重写。但也别只顾砍。只被删削过的文字正确而冰冷。砍完之后，把生活气、把俏皮话、把那个你可能剪掉的画面放回去。</p>
+</div>
 
-<p>发出去之前，把文章读出声。我的耳朵抓得住我的眼睛跳过去的东西：一段拖着走的段落、一个喘不上气的从句、连续三句结构完全相同的句子。如果你读着绊了一下，那句就是错的。</p>
+<div class="bi">
+<blockquote class="en">Rewriting is the essence of writing well: it's where the game is won or lost - William Zinsser, On Writing Well</blockquote>
+<blockquote class="zh">重写是好写作的本质：胜负在此分晓。—— William Zinsser《On Writing Well》</blockquote>
+</div>
 
-<h2>落到纸面</h2>
+<div class="bi">
+<p class="en">Read your writing aloud before you post it. My ear catches what my eye skips over: a plodding paragraph, an out-of-breath clause, three sentences in a row that all have the same sentence structure. If you stumble on reading it, the sentence is wrong.</p>
+<p class="zh">发出去之前，把文章读出声。我的耳朵抓得住我的眼睛跳过去的东西：一段拖着走的段落、一个喘不上气的从句、连续三句结构完全相同的句子。如果你读着绊了一下，那句就是错的。</p>
+</div>
 
-<p>从「你怎么想」到「成稿」，路不止一条，让 Agent 写只是其中之一。一旦你知道自己要说什么，通常更好的做法是<strong>自己动手写</strong>。你会比「让模型出草稿、再把 AI 痕迹一点点抠出来」花更少的时间。</p>
+<h2><span class="en">Getting it on the page</span><span class="zh">落到纸面</span></h2>
 
-<p>我还是语音口述的忠实拥趸。把一篇文章大声讲出来，是保住你自己声音和风格的好办法。好几篇文章我就是这么写的。事后我再清理，有时会让 Agent 帮忙清理这一步。</p>
+<div class="bi">
+<p class="en">There's more than one way to get from what you think to a finished draft, and asking an agent to write it is only one of them. Once you know what you want to say, it's often better to just write it yourself. You'll spend less time than you would asking a model for a draft and then pulling the AI patterns back out of it.</p>
+<p class="zh">从「你怎么想」到「成稿」，路不止一条，让 Agent 写只是其中之一。一旦你知道自己要说什么，通常更好的做法是<strong>自己动手写</strong>。你会比「让模型出草稿、再把 AI 痕迹一点点抠出来」花更少的时间。</p>
+</div>
 
-<p>如果你确实让 Agent 写了完整草稿，甚至从头到尾全包，我觉得你可能要花点时间跟 <strong>Pangram</strong> 打交道。</p>
+<div class="bi">
+<p class="en">I'm also a really big fan of voice dictation. Talking out loud through a piece is a great way to preserve your own voice and style. I've used this approach on a number of articles. I clean it up afterward, and sometimes I'll have an agent help with that part.</p>
+<p class="zh">我还是语音口述的忠实拥趸。把一篇文章大声讲出来，是保住你自己声音和风格的好办法。好几篇文章我就是这么写的。事后我再清理，有时会让 Agent 帮忙清理这一步。</p>
+</div>
 
-<p>我对 Pangram 又爱又恨，因为想拿到高分、甚至一个说得过去的分数，要花不少时间——比一开始就自己写要多。跟踪它的版本更新时我吃过几次亏。它不完美。但它在判断一篇文章整体上读起来像人还是像 AI 这件事上，确实相当靠谱。</p>
+<div class="bi">
+<p class="en">If you do have an agent write a full draft, or the whole thing end to end, I think you'd probably want to spend some time with Pangram.</p>
+<p class="zh">如果你确实让 Agent 写了完整草稿，甚至从头到尾全包，我觉得你可能要花点时间跟 <strong>Pangram</strong> 打交道。</p>
+</div>
 
-<p>我看到的是，它对奖励独特视角和个人故事做得很好，所以它成了我的一面镜子，提醒我确保这些东西在我的文章里——尽管不是所有内容都适合放这些。</p>
+<div class="bi">
+<p class="en">I kind of love and hate Pangram, because it can take a lot of time to get to a high or even a reasonable score, compared to just writing the thing yourself from the start. I've learned that a few times while tracking its releases. It's not perfect. But it's actually pretty good at telling you whether a piece of writing, overall, is likely to read as human or AI.</p>
+<p class="zh">我对 Pangram 又爱又恨，因为想拿到高分、甚至一个说得过去的分数，要花不少时间——比一开始就自己写要多。跟踪它的版本更新时我吃过几次亏。它不完美。但它在判断一篇文章整体上读起来像人还是像 AI 这件事上，确实相当靠谱。</p>
+</div>
 
-<p>把 Pangram 当<strong>指南针，别当终点</strong>。终点是写起来真正像人的文字：你的价值观、你的故事、你的经历。Pangram 在这件事上帮我，因为当我忘了它们、或做得不够好时，分数会当场揭穿我。当然，偶尔有误报。我遇到过几次，一般就给团队写邮件。但总体上，我认为它在指出你可以变得更好的地方这件事上，干得相当不错。我建议你试试。</p>
+<div class="bi">
+<p class="en">What I've seen is that it does pretty well at rewarding a unique perspective and personal stories, so it's been a good check on me to make sure those are in my writing, though not everything is going to benefit from them.</p>
+<p class="zh">我看到的是，它对奖励独特视角和个人故事做得很好，所以它成了我的一面镜子，提醒我确保这些东西在我的文章里——尽管不是所有内容都适合放这些。</p>
+</div>
 
-<p>我的 X 文章我全都用过 Pangram，所以我很多文章末尾会挂着 Pangram 分数；我正在后台写的一本书也用了。那本书有意思：我有一版没用 Pangram 的，有一版用了的，Pangram 上表现好的那一版，恰好装着多得多的个人故事。而这正是第一版缺的东西。</p>
+<div class="bi">
+<p class="en">Take Pangram as a guide, not the end goal. The end goal is writing that feels authentically human: your values, your stories, your experience. Pangram helps me with that, because if I'm forgetting them or not doing a good enough job, the score calls me out. Yes, there are occasional cases where it flags things incorrectly. I've run into some over time and I've generally emailed the team, but for the most part I think it does a pretty decent job of pointing at the places you could be better. I encourage you to try it.</p>
+<p class="zh">把 Pangram 当<strong>指南针，别当终点</strong>。终点是写起来真正像人的文字：你的价值观、你的故事、你的经历。Pangram 在这件事上帮我，因为当我忘了它们、或做得不够好时，分数会当场揭穿我。当然，偶尔有误报。我遇到过几次，一般就给团队写邮件。但总体上，我认为它在指出你可以变得更好的地方这件事上，干得相当不错。我建议你试试。</p>
+</div>
 
-<p>人类的写作仍然很有价值，我们要守住它。你不会希望读者读到几段之后才发现这篇文章是重度 AI 生成的，然后想：「等等，这是在让我读 slop 吗？为什么让我读 slop？」</p>
+<div class="bi">
+<p class="en">I've used Pangram on everything from my articles on X, which is why you'll see a Pangram score at the end of many of my articles, to at least one book I'm working on in the background. That one was interesting. I have a version of the book where I didn't use Pangram and one where I did, and the one that does well on Pangram happens to have a lot more personal stories in it. That was exactly what the first version was missing.</p>
+<p class="zh">我的 X 文章我全都用过 Pangram，所以我很多文章末尾会挂着 Pangram 分数；我正在后台写的一本书也用了。那本书有意思：我有一版没用 Pangram 的，有一版用了的，Pangram 上表现好的那一版，恰好装着多得多的个人故事。而这正是第一版缺的东西。</p>
+</div>
 
-<p>但也有好消息。对比我那本书的两版草稿，第二版里最打动我的，正是第一版里还没有的那些故事。AI 模型会继续把句子造得更好，你可以用它们帮忙造句。而你写下的其余一切，会像我那本书一样变好：靠加入<strong>更多的你</strong>。毕竟，当时在场的人，只有你。</p>
+<div class="bi">
+<p class="en">Human writing still has a lot of value, and we need to keep it. You don't want a reader a few paragraphs into your article to realize it's heavily AI-generated and think, "Wait, is this person asking me to read slop? Why are they asking me to read slop?"</p>
+<p class="zh">人类的写作仍然很有价值，我们要守住它。你不会希望读者读到几段之后才发现这篇文章是重度 AI 生成的，然后想：「等等，这是在让我读 slop 吗？为什么让我读 slop？」</p>
+</div>
 
-<div class="pull">好写作是有用的、清晰的、属于你的。</div>
+<div class="bi">
+<p class="en">But there's a silver lining. Comparing the two drafts of my book, what stands out to me most in the second version are the stories that weren't yet in the first. AI models will keep getting better at constructing sentences, and you can use them to help craft those. The rest of whatever you write will still improve the same way my book did: by adding more of you. After all, only you were there.</p>
+<p class="zh">但也有好消息。对比我那本书的两版草稿，第二版里最打动我的，正是第一版里还没有的那些故事。AI 模型会继续把句子造得更好，你可以用它们帮忙造句。而你写下的其余一切，会像我那本书一样变好：靠加入<strong>更多的你</strong>。毕竟，当时在场的人，只有你。</p>
+</div>
+
+<div class="bi">
+<div class="pull"><p class="en">Good writing is useful, clear, and yours.</p><p class="zh">好写作是有用的、清晰的、属于你的。</p></div>
+</div>
+
+<section class="gallery">
+  <h2><span class="zh">原帖配图</span><span class="en">Images from the post</span></h2>
+  <div class="grid">
+    <figure><img src="img/06-02.jpg" loading="lazy" alt=""><figcaption>Pangram 检测结果：Fully Human-Written 100%</figcaption></figure>
+  </div>
+</section>
 
 <footer>中文翻译仅供学习交流，版权归原作者所有。数据：2,765 赞 · 319 转发 · 139 回复（截至翻译时）</footer>
 </main>
+<script src="bi.js"></script>
 </body>
 </html>

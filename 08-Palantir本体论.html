@@ -25,89 +25,182 @@
   pre { background:#2b2926; color:#f3ede4; padding:18px 22px; border-radius:10px; overflow-x:auto; font-family:"SF Mono",Menlo,Consolas,monospace; font-size:13.5px; line-height:1.75; margin:24px 0; white-space:pre-wrap; }
   footer { margin-top:64px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
 </style>
+<script>try{var m=localStorage.getItem('tr-mode');if(m!=='bi'&&m!=='en')m='zh';document.documentElement.setAttribute('data-mode',m);}catch(e){document.documentElement.setAttribute('data-mode','zh');}</script>
+<link rel="stylesheet" href="bi.css">
 </head>
 <body>
 <main>
 <header class="meta">
   <div class="kicker">翻译文章 · 08</div>
-  <h1>The Ontology：Palantir 的决策中心软件架构</h1>
+  <h1><span class="zh">The Ontology：Palantir 的决策中心软件架构</span><span class="en">The Palantir Ontology</span></h1>
   <p class="byline">作者：Palantir（官方） ｜ <a href="https://x.com/PalantirTech/status/2049136883528011954">X 原帖</a> ｜ 中文全文翻译</p>
 </header>
 
-<p>Palantir 的软件支撑着全球众多最关键的商业与政府场景中的实时、人机协同决策。从灾害响应到核能生产，我们的客户依赖 Palantir AIP 在其企业内安全、可靠、高效地运用 AI，并推动运营转型。</p>
+<figure class="hero-img"><img src="img/08-01.jpg" alt="原文题图" loading="lazy"></figure>
 
-<p>实现并规模化运营影响力的因素有很多——包括我们的 AIP AgentCamps：客户双手放上键盘，在几个小时之内就用 AI 拿到结果——但关键的差异化，是一套围绕 <strong>Palantir 本体论（Ontology）</strong>构建的软件架构。</p>
+<div class="bi">
+<p class="en">Palantir's software powers real-time, human-agent decision-making in many of the most critical commercial and government contexts around the world. From disaster response to nuclear energy production, our customers depend on Palantir AIP to safely, securely, and effectively leverage AI in their enterprises — and drive operational transformation.</p>
+<p class="zh">Palantir 的软件支撑着全球众多最关键的商业与政府场景中的实时、人机协同决策。从灾害响应到核能生产，我们的客户依赖 Palantir AIP 在其企业内安全、可靠、高效地运用 AI，并推动运营转型。</p>
+</div>
 
-<div class="pull">本体论是一套用来表示企业中的「决策」、而不仅仅是「数据」的系统。世界上每一个组织的最高指令，都是在内外条件持续变化的情况下，实时做出并执行尽可能好的决策。</div>
+<div class="bi">
+<p class="en">While many factors contribute to achieving and scaling operational impact, including our AIP AgentCamps — where customers are hands-on-keyboards and achieving outcomes with AI in a matter of hours — the key differentiator is a software architecture which revolves around the Palantir Ontology.</p>
+<p class="zh">实现并规模化运营影响力的因素有很多——包括我们的 AIP AgentCamps：客户双手放上键盘，在几个小时之内就用 AI 拿到结果——但关键的差异化，是一套围绕 <strong>Palantir 本体论（Ontology）</strong>构建的软件架构。</p>
+</div>
 
-<p>传统数据架构不捕捉决策背后的推理过程、也不捕捉决策带来的行动，因此限制了学习与 AI 的融入。传统分析架构不把计算放在真实运行的语境里，因此始终与运营脱节。要在今天的世界里导航并取胜，现代企业需要一套<strong>以决策为中心</strong>的软件架构。</p>
+<div class="bi">
+<div class="pull"><p class="en">The Ontology is a system designed to represent the decisions in an enterprise, not simply the data. The prime directive of every organization in the world is to execute the best possible decisions, often in real-time, while contending with internal and external conditions that are constantly in flux.</p><p class="zh">本体论是一套用来表示企业中的「决策」、而不仅仅是「数据」的系统。世界上每一个组织的最高指令，都是在内外条件持续变化的情况下，实时做出并执行尽可能好的决策。</p></div>
+</div>
 
-<p>要理解本体论的价值，先看任何一个运营决策的四个组成部分：</p>
+<div class="bi">
+<p class="en">Traditional data architectures do not capture the reasoning that goes into decision-making or the action that results, and therefore limit learning and the incorporation of AI. Conventional analytics architectures do not contextualize computation within lived reality, and therefore remain disconnected from operations. To navigate and win in today's world, the modern enterprise needs a decision-centric software architecture.</p>
+<p class="zh">传统数据架构不捕捉决策背后的推理过程、也不捕捉决策带来的行动，因此限制了学习与 AI 的融入。传统分析架构不把计算放在真实运行的语境里，因此始终与运营脱节。要在今天的世界里导航并取胜，现代企业需要一套<strong>以决策为中心</strong>的软件架构。</p>
+</div>
 
-<pre>数据（Data）：做出决策所依据的信息
+<div class="bi">
+<p class="en">To understand the value of the Ontology, let's start by considering the four components of any operational decision:</p>
+<p class="zh">要理解本体论的价值，先看任何一个运营决策的四个组成部分：</p>
+</div>
+
+<div class="bi">
+<pre class="en">Data: the information leveraged to make the decision
+Logic: the heuristics and computational processes that evaluate a decision
+Action: the orchestration and execution of the chosen decision
+Security: the assurance that the decision complies with operational policies</pre>
+<pre class="zh">数据（Data）：做出决策所依据的信息
 逻辑（Logic）：评估决策的启发式规则与计算过程
 行动（Action）：所选决策的编排与执行
 安全（Security）：确保决策符合运营政策的保障</pre>
+</div>
 
-<p>本体论把决策的这四个构成要素，整合进一个可扩展、动态、可协作的基础底座，实时反映组织不断变化的条件与目标。</p>
+<div class="bi">
+<p class="en">The Ontology integrates these four constituent elements of decision-making into a scalable, dynamic, collaborative foundation which reflects the ever-changing conditions and ambitions of the organization as they evolve in real time.</p>
+<p class="zh">本体论把决策的这四个构成要素，整合进一个可扩展、动态、可协作的基础底座，实时反映组织不断变化的条件与目标。</p>
+</div>
 
-<h2>数据</h2>
+<h2><span class="en">Data</span><span class="zh">数据</span></h2>
 
-<p>今天的组织正被前所未有的数据量淹没。数据源的体量、种类与流速不仅在增长，而且在加速。关于清洗与统一数据的文章已经汗牛充栋，但在 AI 时代，核心问题是<strong>相关性</strong>。相关数据当然包括企业数据源的全谱系——结构化数据、流式与边缘数据源、非结构化文档库、影像数据等等——但它还包括<strong>在决策发生时，由终端用户和 Agent 产生的数据</strong>。这类「决策数据」包含围绕某次决策的上下文、被评估过的不同选项、以及最终所选方案的下游影响。生成式 AI 带来一项突破性能力：从全量决策数据中综合出经验教训，并持续充实人类工作流与 Agent 工作流。自然的结论是：把企业数据全谱系与流动变化的决策数据整合起来，需要一种与为报表和分析优化的经典数据库方案截然不同的架构。</p>
+<div class="bi">
+<p class="en">Today's organizations are inundated with unprecedented amounts of data. The volume, variety, and velocity of data sources is not only increasing, but accelerating over time. While plenty of ink has been spilled on the virtues of cleaning and unifying data, in the age of AI the principal problem is relevance. Relevant data of course includes the full range of enterprise data sources—structured data, streaming and edge sources, unstructured repositories, imagery data, and more—but it also includes the data that is generated by end users and agents as decisions are being made. This "decision data" contains the context surrounding a given decision, the different options evaluated, and the downstream implications of the committed choice. Generative AI provides a breakthrough ability to synthesize learnings from the full scale of decision data, and continuously enrich both human- and agent-driven workflows. Naturally, integrating the full range of enterprise data with the fluid landscape of decision data requires a very different architecture than a classical database management solution that is optimized for reporting and analytics.</p>
+<p class="zh">今天的组织正被前所未有的数据量淹没。数据源的体量、种类与流速不仅在增长，而且在加速。关于清洗与统一数据的文章已经汗牛充栋，但在 AI 时代，核心问题是<strong>相关性</strong>。相关数据当然包括企业数据源的全谱系——结构化数据、流式与边缘数据源、非结构化文档库、影像数据等等——但它还包括<strong>在决策发生时，由终端用户和 Agent 产生的数据</strong>。这类「决策数据」包含围绕某次决策的上下文、被评估过的不同选项、以及最终所选方案的下游影响。生成式 AI 带来一项突破性能力：从全量决策数据中综合出经验教训，并持续充实人类工作流与 Agent 工作流。自然的结论是：把企业数据全谱系与流动变化的决策数据整合起来，需要一种与为报表和分析优化的经典数据库方案截然不同的架构。</p>
+</div>
 
-<p>本体论把所有模态的数据，整合进一个全面、保真的企业语义表示。各类运营数据源（ERP、MES、WMS 等）可以与 IoT 和边缘系统的数据流、非结构化文档库的相关部分、地理空间数据库等同步并置、相互语境化。本体论把这些碎片化的数据池统一起来、激活起来，并用<strong>企业自己的语言</strong>呈现它们。你处理的不再是把运营的丰富性压扁进窄 schema 的「黄金表」，而是以对象（objects）、属性（properties）、链接（links）的形式实时演化、被设计为可直接嵌入决策工作流的整个企业版图。至关重要的是，本体论被设计为可以安全地捕获运营用户在日常工作（供应链、医院系统、客服中心等）中产生的决策数据——包括在边缘做出的、通过轻量级 Embedded Ontology 捕获的决策。某个决策在何时做出、基于哪个版本的企业数据、经由哪个应用，这条端到端的「决策血缘」会被自动捕获，并对人类开发者和 Agent 安全开放。这为大规模的 AI 驱动学习提供了必需的完整地基，并持续充实各类 Agentic 记忆（工作记忆、情景记忆、语义记忆、程序记忆等）。</p>
+<div class="bi">
+<p class="en">The Ontology integrates all modalities of data into a full-scale, full-fidelity semantic representation of the enterprise. The wide range of operational data sources (ERPs, MES, WMS, et al.) can be synchronized and contextualized alongside data streams from IoT and edge systems, the relevant sections of unstructured data repositories, geospatial data stores, and more. The Ontology unites and activates these fragmented pools of data, and surfaces them in the language of the enterprise. Instead of dealing with golden tables that flatten the richness of operations into narrow schemas, the full expanse of the enterprise comes to life in the form of objects, properties, and links which evolve in real-time, and are designed to be embedded directly into decision-making workflows. Critically, the Ontology is designed to safely capture the decision data that is produced by operational users as they carry out daily work (e.g., within supply chains, hospital systems, customer service centers). This includes decisions made at the edge, captured through the lightweight Embedded Ontology. The end-to-end "decision lineage" of when a given decision was made, atop which version of enterprise data, and through which application, is automatically captured and securely accessible to both human developers and agents. This provides the comprehensive foundation that is required to power AI-driven learning at scale, and continuously refine all forms of agentic memory (working memory, episodic memory, semantic memory, procedural memory, et al.)</p>
+<p class="zh">本体论把所有模态的数据，整合进一个全面、保真的企业语义表示。各类运营数据源（ERP、MES、WMS 等）可以与 IoT 和边缘系统的数据流、非结构化文档库的相关部分、地理空间数据库等同步并置、相互语境化。本体论把这些碎片化的数据池统一起来、激活起来，并用<strong>企业自己的语言</strong>呈现它们。你处理的不再是把运营的丰富性压扁进窄 schema 的「黄金表」，而是以对象（objects）、属性（properties）、链接（links）的形式实时演化、被设计为可直接嵌入决策工作流的整个企业版图。至关重要的是，本体论被设计为可以安全地捕获运营用户在日常工作（供应链、医院系统、客服中心等）中产生的决策数据——包括在边缘做出的、通过轻量级 Embedded Ontology 捕获的决策。某个决策在何时做出、基于哪个版本的企业数据、经由哪个应用，这条端到端的「决策血缘」会被自动捕获，并对人类开发者和 Agent 安全开放。这为大规模的 AI 驱动学习提供了必需的完整地基，并持续充实各类 Agentic 记忆（工作记忆、情景记忆、语义记忆、程序记忆等）。</p>
+</div>
 
-<h2>逻辑</h2>
+<h2><span class="en">Logic</span><span class="zh">逻辑</span></h2>
 
-<p>数据是地基，但它只是决策过程的一个维度；它必须由「推理」或「逻辑」来补全——决定何时、以及如何做出某个决策的逻辑。支撑决策的逻辑，可以是核心业务系统里的一条简单业务规则、一个用云端数据科学工作台维护的预测模型、一个用多个数据源产出运营计划的优化模型——可能性不胜枚举。在真实场景里，人类的推理往往才是那个「编排者」：决定在某个工作流的哪个节点使用哪块逻辑资产、以及它们如何被串成更复杂的过程。随着 Agentic 编排的到来，关键问题变成：AI 驱动的推理能否像人类历来那样，调用所有这些逻辑资产。确定性函数、算法和经典统计流程，必须被呈现为与 LLM 和多模态模型的非确定性推理互补的「运营工具」。此外，随着工作流由人类和 Agent 共同执行，积累下来的部落知识可以被吸收进不同的逻辑部件，并喂给一个持续生成新功能封装的过程，在整个工作流中复用。</p>
+<div class="bi">
+<p class="en">While data is foundational, it is only one dimension of the decision-making process; it must be complemented by the reasoning, or logic, that determines when and how to make a given decision. The logic that underpins a decision can be a simple piece of business logic within a core business system, a forecast model that is maintained using a cloud data science workbench, an optimization model that uses several data sources to produce an operational plan—among myriad possibilities. In real-world contexts, human reasoning is often what orchestrates which logical assets are utilized at different points in a given workflow, and how they are potentially chained together in more complex processes. With the advent of agentic orchestration, it is now critical that AI-driven reasoning can leverage all of these logical assets in the same way that humans have historically. Deterministic functions, algorithms, and conventional statistical processes must be surfaced as operational tools which complement the non-deterministic reasoning of LLMs and multi-modal models. Moreover, as workflows are conducted by humans and agents, the tribal knowledge accumulated can be incorporated into different pieces of logic, and can feed a continuous process of generating new functional encapsulations that are leveraged throughout workflows.</p>
+<p class="zh">数据是地基，但它只是决策过程的一个维度；它必须由「推理」或「逻辑」来补全——决定何时、以及如何做出某个决策的逻辑。支撑决策的逻辑，可以是核心业务系统里的一条简单业务规则、一个用云端数据科学工作台维护的预测模型、一个用多个数据源产出运营计划的优化模型——可能性不胜枚举。在真实场景里，人类的推理往往才是那个「编排者」：决定在某个工作流的哪个节点使用哪块逻辑资产、以及它们如何被串成更复杂的过程。随着 Agentic 编排的到来，关键问题变成：AI 驱动的推理能否像人类历来那样，调用所有这些逻辑资产。确定性函数、算法和经典统计流程，必须被呈现为与 LLM 和多模态模型的非确定性推理互补的「运营工具」。此外，随着工作流由人类和 Agent 共同执行，积累下来的部落知识可以被吸收进不同的逻辑部件，并喂给一个持续生成新功能封装的过程，在整个工作流中复用。</p>
+</div>
 
-<p>本体论让全套逻辑资产——支配决策如何做出的计算与流程——能够为人类和 Agent 连接并语境化。这包括常见于 CRM 和 ERP 中、关于客户交互的业务逻辑；散落在数据科学环境里、驱动传统机器学习的建模逻辑；以及通常与领域专用工具交织在一起的规划、优化与仿真算法。本体论灵活的「逻辑绑定（logic binding）」范式，为构建工作流提供了一致的接口，可无缝纳入并组合异构的逻辑资产——它们可能分别生活在完全不同的环境里（本地数据中心、企业云、SaaS 环境、Palantir 平台）。归根结底，这意味着 Agent 驱动的推理可以平滑引入那些利用了异构逻辑、且传统上只由人类掌控的决策场景。</p>
+<div class="bi">
+<p class="en">The Ontology enables the full set of logic assets—the calculations and processes that dictate how decisions are made—to be connected and contextualized for both human and agents. This includes business logic pertaining to customer interactions often found in CRMs and ERPs; the modeling logic that drives conventional machine learning, which is spread across data science environments; and the planning, optimization, and simulation algorithms that are typically intertwined with domain-specific tools. The Ontology's flexible "logic binding" paradigm provides a consistent interface for constructing workflows that seamlessly incorporate and combine heterogeneous logic assets—which may all live in very different environments (e.g., on-premises data centers, enterprise cloud environments, SaaS environments, the Palantir platform). Ultimately, this means that agent-driven reasoning can be smoothly introduced into decision-making contexts which leverage diverse sets of logic, and which have been traditionally steered exclusively by human users.</p>
+<p class="zh">本体论让全套逻辑资产——支配决策如何做出的计算与流程——能够为人类和 Agent 连接并语境化。这包括常见于 CRM 和 ERP 中、关于客户交互的业务逻辑；散落在数据科学环境里、驱动传统机器学习的建模逻辑；以及通常与领域专用工具交织在一起的规划、优化与仿真算法。本体论灵活的「逻辑绑定（logic binding）」范式，为构建工作流提供了一致的接口，可无缝纳入并组合异构的逻辑资产——它们可能分别生活在完全不同的环境里（本地数据中心、企业云、SaaS 环境、Palantir 平台）。归根结底，这意味着 Agent 驱动的推理可以平滑引入那些利用了异构逻辑、且传统上只由人类掌控的决策场景。</p>
+</div>
 
-<h2>行动</h2>
+<h2><span class="en">Action</span><span class="zh">行动</span></h2>
 
-<p>信息（数据）与推理（逻辑）都进入了共享表示之后，下一个要建模的对象，是决策本身的执行与编排（行动）。在决策实时发生时闭合「行动回路」，正是运营系统区别于分析系统的地方。自 Palantir 创立起，决策的执行就与数据综合、分析融入同等关键。这要求设计并实现一整套能力，包括：如何安全地捕获那些可能同时发生、甚至相互冲突的决策；一个协作模型，把「可以探索可能决策的人」「可以把决策暂存待审的人」「可以提交决策的人」分离开；以及一个庞大的框架，用于把决策同步到既有数据库、边缘平台和坚固的现场资产上。</p>
+<div class="bi">
+<p class="en">With both information (the data) and reasoning (the logic) incorporated into a shared representation, the next piece to model is the execution and orchestration of the decision itself (the action). Closing the action loop as decisions are made in real-time is what distinguishes an operational system from an analytical system. Since Palantir's inception, the execution of decisions has been as critical a consideration as the synthesis of data, or the incorporation of analytics. This has required the design and implementation of a broad set of functionality which includes how to safely capture decisions which might be happening simultaneously and are potentially in conflict; a collaborative model that segments those who can explore possible decisions, those who can stage decisions for review, and those who can commit those decisions; and an extensive framework for synchronizing decisions to existing databases, edge platforms, and rugged assets.</p>
+<p class="zh">信息（数据）与推理（逻辑）都进入了共享表示之后，下一个要建模的对象，是决策本身的执行与编排（行动）。在决策实时发生时闭合「行动回路」，正是运营系统区别于分析系统的地方。自 Palantir 创立起，决策的执行就与数据综合、分析融入同等关键。这要求设计并实现一整套能力，包括：如何安全地捕获那些可能同时发生、甚至相互冲突的决策；一个协作模型，把「可以探索可能决策的人」「可以把决策暂存待审的人」「可以提交决策的人」分离开；以及一个庞大的框架，用于把决策同步到既有数据库、边缘平台和坚固的现场资产上。</p>
+</div>
 
-<p>本体论在企业这个统一的、决策中心的模型里原生地建模行动。如果说本体论里的数据元素是企业的「名词」（语义化的、真实世界的对象与链接），那么行动就是「动词」（运动中的、真实世界的执行）。每一条本体论驱动的工作流里，名词和动词通过人类和/或 AI 的推理——并纳入各种逻辑部件——被组装成完整的句子。把数据统一进语义模型本身有价值，把全面评估候选决策所需的逻辑缝合起来也是必须的——但除非被执行的决策同步回运营系统、且完整的决策血缘被捕获进一个可复利的底座、反哺下一次决策，这一切的价值终究有限。本体论让人类与 Agent 的行动可以安全地暂存为「情景（scenario）」，用与数据和逻辑原语同等细粒度的访问控制来治理，并安全地写回每一种企业底座——交易系统、边缘设备、自研应用等等。</p>
+<div class="bi">
+<p class="en">The Ontology natively models actions within a cohesive, decision-centric model of the enterprise. If the data elements in the Ontology are "the nouns" of the enterprise (the semantic, real-world objects and links), then the actions can be considered "the verbs" (the kinetic, real-world execution). With every Ontology-driven workflow, the nouns and the verbs are brought together into complete sentences through human- and/or AI-driven reasoning, which incorporates various pieces of logic. While uniting data within a semantic model is itself valuable, and while it is imperative to stitch together the logic required to holistically evaluate possible decisions—it is all ultimately of limited value unless the executed decisions are synchronized with operational systems, with the full decision lineage captured within a compounding substrate that can better inform the next decision. The Ontology enables human and agent actions to be safely staged as scenarios, governed with the same granular access controls as data and logic primitives, and securely written back to every enterprise substrate—transactional systems, edge devices, custom applications, et al.</p>
+<p class="zh">本体论在企业这个统一的、决策中心的模型里原生地建模行动。如果说本体论里的数据元素是企业的「名词」（语义化的、真实世界的对象与链接），那么行动就是「动词」（运动中的、真实世界的执行）。每一条本体论驱动的工作流里，名词和动词通过人类和/或 AI 的推理——并纳入各种逻辑部件——被组装成完整的句子。把数据统一进语义模型本身有价值，把全面评估候选决策所需的逻辑缝合起来也是必须的——但除非被执行的决策同步回运营系统、且完整的决策血缘被捕获进一个可复利的底座、反哺下一次决策，这一切的价值终究有限。本体论让人类与 Agent 的行动可以安全地暂存为「情景（scenario）」，用与数据和逻辑原语同等细粒度的访问控制来治理，并安全地写回每一种企业底座——交易系统、边缘设备、自研应用等等。</p>
+</div>
 
-<h2>安全</h2>
+<h2><span class="en">Security</span><span class="zh">安全</span></h2>
 
-<p>在任何运营场景里，人机交互都需要远超「对数据桶做角色授权」这类常规策略的安全与治理能力。Palantir AIP 提供的安全架构可以融合<strong>标记型（marking）、目的型（purpose）、角色型（role）</strong>三类策略；提供贯穿数据、逻辑、行动与应用制品的动态血缘；以及一套覆盖人类工作流与 Agentic 工作流的完整变更与发布管理工具。细粒度策略可以贴在本体论的各个位置，同时约束 Agent 与人类对敏感或依赖语境信息的访问。这些策略在每一次交互时于运行时动态计算，可以组合起施加在底层数据集上的行级与列级限制、特定用户群的属性（包括经由 SSO 流入的属性）、在底层数据管道中传播的安全标记等等。</p>
+<div class="bi">
+<p class="en">In any operational setting, human-agent interaction requires rigorous security and governance capabilities that stretch far beyond conventional role-driven policies on buckets of data. Palantir AIP provides a security architecture that can blend marking-, purpose-, and role-based policies; dynamic lineage that flows across data, logic, action, and application artifacts; and a full suite of integrated change and release management tools that apply across both human-driven and agentic workflows. Granular policies can be affixed across the Ontology to constrain both agentic and human access to sensitive or context-dependent information. These policies are dynamically computed at runtime for every interaction, and can combine row- and column-level restrictions that have been applied to underlying datasets, attributes of particular user groups (including those that flow via SSO), security markings that propagate across underlying data pipelines, and more.</p>
+<p class="zh">在任何运营场景里，人机交互都需要远超「对数据桶做角色授权」这类常规策略的安全与治理能力。Palantir AIP 提供的安全架构可以融合<strong>标记型（marking）、目的型（purpose）、角色型（role）</strong>三类策略；提供贯穿数据、逻辑、行动与应用制品的动态血缘；以及一套覆盖人类工作流与 Agentic 工作流的完整变更与发布管理工具。细粒度策略可以贴在本体论的各个位置，同时约束 Agent 与人类对敏感或依赖语境信息的访问。这些策略在每一次交互时于运行时动态计算，可以组合起施加在底层数据集上的行级与列级限制、特定用户群的属性（包括经由 SSO 流入的属性）、在底层数据管道中传播的安全标记等等。</p>
+</div>
 
-<p>工具的使用，由治理数据访问和一切记忆形式的同一套安全架构动态强制执行。这至少确保：任何工具调用都依赖于对本体论中底层对象、属性与链接的访问权。此外，工具可以内置依赖细粒度提交条件的运行时校验。每一个 Agentic 或人类动作，都依赖明确规定了允许操作集合的精确授权——防范意外的调用（例如查询跨组织边界存在的数据，或连接到未指定外部系统的工具）以及其他形式的权限提升。随着 Agent 产生详细的遥测数据，日志的安全与传输成为关键的「最后一公里」问题。AIP 让管理员可以控制日志在特定项目、工作流和 Agent 上的访问方式。数据标记和其他主动安全原语以治理底层数据、逻辑和行动原语的同样方式，治理日志访问。</p>
+<div class="bi">
+<p class="en">Tool usage is dynamically enforced through the same security architecture that governs data access and all forms of memory. This ensures, at minimum, that any tool invocations are dependent on access to the underlying objects, properties, and links in the Ontology. Moreover, tools can contain runtime validations that are dependent on granular submission criteria. Every agentic or human action depends on precise authorization grants that explicitly dictate the set of allowable operations, safeguarding against unexpected invocations (e.g., querying data that exists across organizational boundaries, or tools that connect to unspecified external systems) and other forms of privilege escalation. As detailed telemetry is generated by agents, the security and transmission of the logs is a critical last-mile concern. AIP enables administrators to control how logging is accessible across specific projects, workflows, and agents. Data markings and other active security primitives govern log access, in the same manner that they govern access to the underlying data, logic, and action primitives.</p>
+<p class="zh">工具的使用，由治理数据访问和一切记忆形式的同一套安全架构动态强制执行。这至少确保：任何工具调用都依赖于对本体论中底层对象、属性与链接的访问权。此外，工具可以内置依赖细粒度提交条件的运行时校验。每一个 Agentic 或人类动作，都依赖明确规定了允许操作集合的精确授权——防范意外的调用（例如查询跨组织边界存在的数据，或连接到未指定外部系统的工具）以及其他形式的权限提升。随着 Agent 产生详细的遥测数据，日志的安全与传输成为关键的「最后一公里」问题。AIP 让管理员可以控制日志在特定项目、工作流和 Agent 上的访问方式。数据标记和其他主动安全原语以治理底层数据、逻辑和行动原语的同样方式，治理日志访问。</p>
+</div>
 
-<p>简而言之，本体论把数据、逻辑、行动与安全汇聚进一个决策中心的企业模型，供人类与 Agent 共同使用。从数据集成、到应用搭建、再到终端用户工作流，一切都由这套久经考验的模块化架构驱动——让人类用户与 Agent 能在同一个运营底座上查询、推理并行动。</p>
+<div class="bi">
+<p class="en">In short, the Ontology brings together data, logic, action, and security into a decision-centric model of the enterprise, which can be jointly leveraged by both humans and agents. Everything from data integration, to application building, to end user workflows is driven through a battle-tested, modular architecture—enabling human users and agents to query, reason, and act across a shared operational foundation.</p>
+<p class="zh">简而言之，本体论把数据、逻辑、行动与安全汇聚进一个决策中心的企业模型，供人类与 Agent 共同使用。从数据集成、到应用搭建、再到终端用户工作流，一切都由这套久经考验的模块化架构驱动——让人类用户与 Agent 能在同一个运营底座上查询、推理并行动。</p>
+</div>
 
-<p>下面用一个虚构的例子，拆解本体论如何让横跨 50 多个行业的组织在几天之内激活人机协同工作流。</p>
+<div class="bi">
+<p class="en">Let's step through a notional example to unpack how the Ontology is enabling organizations across 50+ sectors to activate human-agent workflows in days.</p>
+<p class="zh">下面用一个虚构的例子，拆解本体论如何让横跨 50 多个行业的组织在几天之内激活人机协同工作流。</p>
+</div>
 
-<h2>一个运营实例</h2>
+<h2><span class="en">An Operational Example</span><span class="zh">一个运营实例</span></h2>
 
-<p>Onyx 公司（虚构）是一家医疗设备制造商，产品线从注射器到外科口罩。每种产品都需要把一组精确的材料，送过一条对应的制造流程。多个团队分别管理着供应商关系、仓储运营、成品生产和终端配送；决策彼此咬合，并随环境不断调整。简言之，经营这家公司的每一天都带来新的挑战。</p>
+<div class="bi">
+<p class="en">Onyx Incorporated, a fictional manufacturer of medical equipment, produces a range of finished goods, from syringes to surgical masks, each of which requires moving a precise set of materials through an associated manufacturing process. A diverse set of teams is managing everything from supplier relations, to warehouse operations, to production of the finished goods, to distribution to end customers; decisions are interdependent, and constantly adapting to changing circumstances. In short, every day brings unique challenges when operating the business.</p>
+<p class="zh">Onyx 公司（虚构）是一家医疗设备制造商，产品线从注射器到外科口罩。每种产品都需要把一组精确的材料，送过一条对应的制造流程。多个团队分别管理着供应商关系、仓储运营、成品生产和终端配送；决策彼此咬合，并随环境不断调整。简言之，经营这家公司的每一天都带来新的挑战。</p>
+</div>
 
-<p>在这个例子里，Onyx 遭遇了一家主要供应商的突发断供——这家供应商提供生产外科口罩所需的关键原材料。鉴于 Onyx 各工厂排产紧凑、口罩需求又不断攀升，这次断供眼看将严重威胁未交付订单的履约。幸运的是，Onyx 的运营团队此前已经用 AI FDE 把各种数据源、逻辑资产和行动系统接进了他们的企业本体——因此具备迅速响应的能力。</p>
+<div class="bi">
+<p class="en">In this example, Onyx is faced with an unexpected disruption with one of their major suppliers, who provides the key raw materials needed to produce surgical masks. Given the tight production schedules across Onyx's manufacturing plants and the escalating demand from customers for surgical masks, this disruption is poised to create serious issues with fulfilling outstanding customer orders. Fortunately, Onyx's operational teams have leveraged AI FDE to connect a wide array of data sources, logic assets, and systems of action into their enterprise ontology—and have the ability to swiftly respond.</p>
+<p class="zh">在这个例子里，Onyx 遭遇了一家主要供应商的突发断供——这家供应商提供生产外科口罩所需的关键原材料。鉴于 Onyx 各工厂排产紧凑、口罩需求又不断攀升，这次断供眼看将严重威胁未交付订单的履约。幸运的是，Onyx 的运营团队此前已经用 AI FDE 把各种数据源、逻辑资产和行动系统接进了他们的企业本体——因此具备迅速响应的能力。</p>
+</div>
 
-<p>Onyx 将从评估断供的即时影响开始，随后用 AI 评估跨产线的物料重分配策略，最后把决策转化为一组相互联动的行动：同时更新仓库流程、生产排程和履约路线。</p>
+<div class="bi">
+<p class="en">Onyx will start by assessing the immediate impact of the supplier shortage, and will then employ AI to assess possible reallocation strategies across production lines, before finally translating their decisions into a set of connected actions that will simultaneously update warehouse processes, production schedules, and fulfillment routes.</p>
+<p class="zh">Onyx 将从评估断供的即时影响开始，随后用 AI 评估跨产线的物料重分配策略，最后把决策转化为一组相互联动的行动：同时更新仓库流程、生产排程和履约路线。</p>
+</div>
 
-<p>Onyx 的本体提供了对业务各互依环节的实时、端到端可见性——让管理层和一线团队都能快速理解这次断供。与供应商管理、仓储运营、厂内生产、配送中心处理和客户履约相关的关键数据系统，都被综合成语义对象与链接，反映着业务的语言。运营负责人只需几次点击，就能定位出因原材料短缺而处于风险中的口罩生产，并顺着本体中的连接，下钻到每一个同样处于风险中的未交付订单。本体论细粒度的安全模型确保：随着响应范围扩大到更多团队，更敏感的数据元素（例如财务指标）默认自动隐藏。</p>
+<div class="bi">
+<p class="en">Onyx's ontology provides real-time, end-to-end visibility into the operations happening across each interdependent part of the business—enabling both leadership and on-the-ground teams to quickly understand the supplier disruption. The vital data systems pertaining to supplier management, warehouse operations, production activity within plants, distribution center processing, and customer fulfillment are all synthesized into semantic objects and links, which reflect the language of the business. In a few clicks, an operations leader is able to pinpoint the surgical mask production that is at risk due to the raw material shortage, and through the connections in their ontology, navigate to every outstanding customer order that is now also at risk. The Ontology's granular security model ensures that more sensitive data elements (e.g., financial metrics) are automatically hidden by default, as the response widens to include more teams across the enterprise.</p>
+<p class="zh">Onyx 的本体提供了对业务各互依环节的实时、端到端可见性——让管理层和一线团队都能快速理解这次断供。与供应商管理、仓储运营、厂内生产、配送中心处理和客户履约相关的关键数据系统，都被综合成语义对象与链接，反映着业务的语言。运营负责人只需几次点击，就能定位出因原材料短缺而处于风险中的口罩生产，并顺着本体中的连接，下钻到每一个同样处于风险中的未交付订单。本体论细粒度的安全模型确保：随着响应范围扩大到更多团队，更敏感的数据元素（例如财务指标）默认自动隐藏。</p>
+</div>
 
-<p>运营用户通过直观的 Workshop 与 SDK 驱动的应用在本体中穿行已经很顺畅，而 Agentic 能力的加入对 Onyx 更是力量倍增器。Agent（同时利用开源与专有 LLM）能够在本体组织的信息里流畅穿行：供应商信息、库存水位、实时生产指标、货运清单、客户反馈。关键是，所有 Agentic 活动都被治理人类使用的同一套安全策略所控制——确保 Onyx 的工程师始终精确掌控 LLM 能查询什么、推荐什么、对什么采取行动。每一个被构建并部署的 Agent，都可以被视为一位新员工：随着 Onyx 团队对它的表现建立信心，逐步被授予更大的职权范围。</p>
+<div class="bi">
+<p class="en">While it is seamless for operational users to navigate the Ontology through intuitive Workshop- and SDK-driven applications, the inclusion of agentic capabilities is a force multiplier for Onyx Incorporated. Agents, which leverage both open-source and proprietary LLMs, are able to fluidly navigate across supplier information, stock levels, real-time production metrics, shipping manifests, and customer feedback all contained within the organization's ontology. Critically, all agentic activity is controlled with the same security policies that govern human usage—ensuring that Onyx engineers always have precise control over what the LLMs can query, recommend, and act upon. Each constructed and deployed agent can be considered a new team member, who is gradually granted a wider purview as Onyx team members gain confidence in its performance.</p>
+<p class="zh">运营用户通过直观的 Workshop 与 SDK 驱动的应用在本体中穿行已经很顺畅，而 Agentic 能力的加入对 Onyx 更是力量倍增器。Agent（同时利用开源与专有 LLM）能够在本体组织的信息里流畅穿行：供应商信息、库存水位、实时生产指标、货运清单、客户反馈。关键是，所有 Agentic 活动都被治理人类使用的同一套安全策略所控制——确保 Onyx 的工程师始终精确掌控 LLM 能查询什么、推荐什么、对什么采取行动。每一个被构建并部署的 Agent，都可以被视为一位新员工：随着 Onyx 团队对它的表现建立信心，逐步被授予更大的职权范围。</p>
+</div>
 
-<p>态势感知只是本体论冰山的一角；Onyx 需要快速找出应对断供的方案，并探索每个候选决策内在的取舍。幸运的是，各类预测模型、分配模型、生产优化器和其他逻辑资产，已经连同上述数据源一起接入了 Onyx 的本体。这让供应链分析师能快速跑一整组仿真，展示不同材料替换方案各自的后果。本体论「连接的、实时的」特性在这一阶段是关键，因为替换原材料可能对用同样材料生产的其他产品（注射器、手套等）产生下游影响。仿真运行时，输出会以本体情景的形式暂存——把提议的变更安全地打包进本体的一个沙箱子集，让团队能在提交决策之前，安全地探索与分析其影响。</p>
+<div class="bi">
+<p class="en">Situational awareness is only the tip of the ontological iceberg; Onyx Incorporated needs to rapidly identify solutions to deal with the supplier disruption, and explore the tradeoffs inherent with each possible decision. Fortunately, the diverse set of forecast models, allocation models, production optimizers, and other logic assets have been connected into Onyx's ontology, alongside the aforementioned data sources. This enables supply chain analysts to quickly run a battery of simulations that detail the consequences of the different possible material substitutions. The connected, real-time nature of the Ontology is key at this stage, since substituting raw materials will potentially have downstream implications for the other products (e.g., syringes, gloves) being produced from the same materials. As the simulations are run, the simulated outputs are staged as ontology scenarios, which safely package the proposed changes into a sandboxed subset of the Ontology—enabling teams to safely explore and analyze the implications of the decision before committing to it.</p>
+<p class="zh">态势感知只是本体论冰山的一角；Onyx 需要快速找出应对断供的方案，并探索每个候选决策内在的取舍。幸运的是，各类预测模型、分配模型、生产优化器和其他逻辑资产，已经连同上述数据源一起接入了 Onyx 的本体。这让供应链分析师能快速跑一整组仿真，展示不同材料替换方案各自的后果。本体论「连接的、实时的」特性在这一阶段是关键，因为替换原材料可能对用同样材料生产的其他产品（注射器、手套等）产生下游影响。仿真运行时，输出会以本体情景的形式暂存——把提议的变更安全地打包进本体的一个沙箱子集，让团队能在提交决策之前，安全地探索与分析其影响。</p>
+</div>
 
-<p>对 Onyx 团队而言，真正的游戏规则改变者是：<strong>成建制的 Agent 舰队可以安全地调用全套逻辑资产和同一套情景框架</strong>。本体论让 Agent 超越检索增强生成（RAG）以数据为中心的局限，通过一个可扩展的工具范式，与本体中互联的数据、逻辑和行动原语交互。这意味着，当 Onyx 的分析与数据科学团队在云端工作台里创建新的机器学习模型、在企业系统里调优优化算法、用 Palantir 开放模型构建框架微调 LLM 时，本体论会把这些逻辑资产安全地呈现为「AI 就绪的工具」。在这个例子里，Onyx 已经造好了一个调优过的 Agent——「Disruption Bot」——它能用一组本体论驱动的工具，扫遍企业全部数据源、以往类似情境中行动方案的事后复盘报告、以及可能适用的物料重分配模型。得益于本体提供的丰富而致密的上下文，Disruption Bot 提出了一个新颖的重分配方案——用到了供应链分析师尚未考虑过的一个较新的模型。由于该方案的后果已被安全地暂存在情景中，这个 Agent 提议的决策被移交给一位人类分析师做最终审核。</p>
+<div class="bi">
+<p class="en">The true game-changer for the Onyx team is that fleets of agents can securely leverage the full range of logic assets, and the same scenarios framework. The Ontology enables agents to go beyond the data-centric limitations of retrieval-augmented generation, and instead interface with the interconnected data, logic, and action primitives in the Ontology through an extensible tools paradigm. This means that as Onyx's analytics and data science teams are creating new machine learning models in their cloud workbenches, tuning optimization algorithms within enterprise systems, and fine-tuning LLMs using Palantir's open model building framework, the Ontology securely surfaces all of these logic assets as AI-ready tools. In this case, Onyx has created a tuned agent, "Disruption Bot," that is able to use a set of Ontology-driven tools to scan across the full range of enterprise data sources, the after-action reports on prior courses of action taken in similar situations, and the potentially applicable material reallocation models. Because of the rich, dense context provided through the Ontology, Disruption Bot is able to surface a novel reallocation plan, which uses a newer model that the supply chain analysts had not yet considered. With the consequences of the plan safely staged in a scenario, the agent's proposed decision is handed off to a human analyst for final review.</p>
+<p class="zh">对 Onyx 团队而言，真正的游戏规则改变者是：<strong>成建制的 Agent 舰队可以安全地调用全套逻辑资产和同一套情景框架</strong>。本体论让 Agent 超越检索增强生成（RAG）以数据为中心的局限，通过一个可扩展的工具范式，与本体中互联的数据、逻辑和行动原语交互。这意味着，当 Onyx 的分析与数据科学团队在云端工作台里创建新的机器学习模型、在企业系统里调优优化算法、用 Palantir 开放模型构建框架微调 LLM 时，本体论会把这些逻辑资产安全地呈现为「AI 就绪的工具」。在这个例子里，Onyx 已经造好了一个调优过的 Agent——「Disruption Bot」——它能用一组本体论驱动的工具，扫遍企业全部数据源、以往类似情境中行动方案的事后复盘报告、以及可能适用的物料重分配模型。得益于本体提供的丰富而致密的上下文，Disruption Bot 提出了一个新颖的重分配方案——用到了供应链分析师尚未考虑过的一个较新的模型。由于该方案的后果已被安全地暂存在情景中，这个 Agent 提议的决策被移交给一位人类分析师做最终审核。</p>
+</div>
 
-<p>可行的方案确定后，Onyx 需要快速且安全地把决策推进到驱动各环节流程的运营系统。这家企业经由并购成长起来，混装着一套多样而娇贵的关键运营系统，所以 Onyx 的 IT 团队对「哪些流程在什么条件下可以写回这些系统」高度警惕。幸运的是，本体论对行动施加与数据和逻辑同等严格的控制与校验：对谁能调用某个行动的细粒度控制、发布变更的测试驱动框架、批量暂存与审核变更的能力、以及每个事件的详细日志。在这个例子里，物料重分配计划的执行自动编排了一组写回例程，各自适配接收系统：仓储管理系统收到 API 驱动的更新；三套 ERP 各自通过遵循其安全护栏的原生本体连接器收到更新；生产计划系统收到一份合并的平面文件，异步吸收。行动执行时，Onyx 的 IT 团队可以监控各系统的响应，并始终保有审计既往活动的能力。</p>
+<div class="bi">
+<p class="en">With a viable plan to address the material shortage identified, Onyx Incorporated needs to rapidly and safely push the decision to the operational systems that run the constituent processes. Given that the enterprise has grown through acquisition, and contains a diverse and delicate mix of critical operational systems, the Onyx IT team is vigilant about which processes can write back to these systems, and under which conditions. Fortunately, the Ontology applies the same rigorous control and validation to actions as it does to data and logic; enabling fine-grain control over who can invoke a given action, test-driven frameworks for publishing changes, the ability to stage and review changes in batch, and detailed logging for every event. In this case, the execution of the material reallocation plan automatically orchestrates a set of writeback routines, each tuned for the receiving system: the warehouse management system receives an API-driven update; the three ERP systems each receive updates via native Ontology-driven connectors, which abide by the safeguards in each system; and the production planning system receives a consolidated flat file, which it ingests asynchronously. As actions are executed, the Onyx IT team can monitor system responses, and always has the ability to audit past activity.</p>
+<p class="zh">可行的方案确定后，Onyx 需要快速且安全地把决策推进到驱动各环节流程的运营系统。这家企业经由并购成长起来，混装着一套多样而娇贵的关键运营系统，所以 Onyx 的 IT 团队对「哪些流程在什么条件下可以写回这些系统」高度警惕。幸运的是，本体论对行动施加与数据和逻辑同等严格的控制与校验：对谁能调用某个行动的细粒度控制、发布变更的测试驱动框架、批量暂存与审核变更的能力、以及每个事件的详细日志。在这个例子里，物料重分配计划的执行自动编排了一组写回例程，各自适配接收系统：仓储管理系统收到 API 驱动的更新；三套 ERP 各自通过遵循其安全护栏的原生本体连接器收到更新；生产计划系统收到一份合并的平面文件，异步吸收。行动执行时，Onyx 的 IT 团队可以监控各系统的响应，并始终保有审计既往活动的能力。</p>
+</div>
 
-<p>本体论提供了 AI 在被允许的边界内安全行动所需的护栏。与数据和逻辑一样，行动也可以自动呈现为各类 Agent 的工具。一个行动的作用范围可以仅限于在本体自身内反映某个变更（例如编辑一个对象、新建一个对象），也可以写回单个或多个系统。在 Onyx 的语境里，他们授予了 Disruption Bot 和其他少数生产 Agent 对一小撮行动的访问权。默认情况下，这些行动（例如修改工单状态、推送重分配计划）只能由 AI 暂存，然后移交人类做最终审核。不过，借助本体论（以及更广的 Palantir 平台）提供的细粒度日志与运营插桩，Onyx 可以外科手术式地选择：哪些久经使用、表现稳定的 AI 流程，可以自动闭合行动回路、无需人类审核。随着条件演化，给 AI 的自由度可以扩大或收缩——并即时反映到所有本体论驱动的工作流中。</p>
+<div class="bi">
+<p class="en">The Ontology provides the guardrails needed for AI to safely take action within permitted boundaries. Alongside data and logic, actions can be automatically surfaced as tools for all types of agents. The scope of an action can be limited to simply reflecting a given change (e.g., an edit to an object, or the creation of a new object) in the Ontology itself; or can write back to single, or multiple systems. In Onyx's context, they have granted Disruption Bot and the handful of other production AI agents access to a handful of actions. In the default case, these actions (e.g., changing the status of a work order, or pushing a reallocation plan) can only be staged by the AI, and are then handed off to a human for final review. However, with the granular logging and operational instrumentation provided by the Ontology (and the wider Palantir platform), Onyx is able to surgically choose which trusted, well-worn AI processes can automatically close the action loop without human review. As conditions evolve, the latitude given to AI can be expanded or contracted—and instantly reflected across all Ontology-driven workflows.</p>
+<p class="zh">本体论提供了 AI 在被允许的边界内安全行动所需的护栏。与数据和逻辑一样，行动也可以自动呈现为各类 Agent 的工具。一个行动的作用范围可以仅限于在本体自身内反映某个变更（例如编辑一个对象、新建一个对象），也可以写回单个或多个系统。在 Onyx 的语境里，他们授予了 Disruption Bot 和其他少数生产 Agent 对一小撮行动的访问权。默认情况下，这些行动（例如修改工单状态、推送重分配计划）只能由 AI 暂存，然后移交人类做最终审核。不过，借助本体论（以及更广的 Palantir 平台）提供的细粒度日志与运营插桩，Onyx 可以外科手术式地选择：哪些久经使用、表现稳定的 AI 流程，可以自动闭合行动回路、无需人类审核。随着条件演化，给 AI 的自由度可以扩大或收缩——并即时反映到所有本体论驱动的工作流中。</p>
+</div>
 
-<p>危机之后呢？当数据、逻辑、行动与安全全部接入 Onyx 的本体，组织就拥有了强大的「决策中心式学习」能力。人与 Agent 协作解决这次物料短缺的过程，还沉淀出了可泛化的工作流，组织会希望把它们固化下来、在未来调取。被评估过的每一个数据元素、逻辑资产和行动，都被端到端的决策血缘捕获——这是优化 AI 表现的、富含上下文的燃料。本体中成千上万名用户和 Agent 做出的海量决策，可以安全地用作微调模型的训练数据，也可以被蒸馏成有针对性的原则，在 Agent 提示时调用。传统上困在工作流夹缝里的部落知识，可以被 AI 照亮，从而反过头来改进 AI 的应用。</p>
+<div class="bi">
+<p class="en">What comes after the crisis? With data, logic, action, and security all connected into Onyx's ontology, the organization has the ability to conduct powerful decision-centric learning. The human-agent teaming that produced a specific solution to the material shortage also revealed generalizable workflows, which the organization will want to memorialize and surface in the future. Every data element, logic asset, and action assessed is captured in end-to-end decision lineage—which serves as rich, contextual fuel for optimizing the performance of AI. The aggregate decisions made by thousands of users and agents throughout Ontology can be securely leveraged as training data when fine-tuning models, and can be distilled into targeted principles that are called upon during agent prompting. The tribal knowledge that has been traditionally trapped in the seams of workflows can be illuminated by AI, in order to improve the application of AI.</p>
+<p class="zh">危机之后呢？当数据、逻辑、行动与安全全部接入 Onyx 的本体，组织就拥有了强大的「决策中心式学习」能力。人与 Agent 协作解决这次物料短缺的过程，还沉淀出了可泛化的工作流，组织会希望把它们固化下来、在未来调取。被评估过的每一个数据元素、逻辑资产和行动，都被端到端的决策血缘捕获——这是优化 AI 表现的、富含上下文的燃料。本体中成千上万名用户和 Agent 做出的海量决策，可以安全地用作微调模型的训练数据，也可以被蒸馏成有针对性的原则，在 Agent 提示时调用。传统上困在工作流夹缝里的部落知识，可以被 AI 照亮，从而反过头来改进 AI 的应用。</p>
+</div>
 
-<h2>与本体论同行</h2>
+<h2><span class="en">Onward with the Ontology</span><span class="zh">与本体论同行</span></h2>
 
-<p>归根结底，本体论让每个组织都能落地并规模化「人机协同运营」，并精确控制 Agent 驱动的建议、增强与自动化在一线场景中以何种方式、在何时被使用。这一点是独一无二的，因为本体论以决策为中心、而不只是以数据为中心：它把决策的构成要素——数据、逻辑、行动与安全——收拢进同一个软件系统。新数据可以被快速整合进保真的语义表示；新算法和业务逻辑可以被无缝呈现给人类与 AI 用户；稳健的行动集成，通过与全谱系运营系统的实时连接达成。每家组织的本体，都是其不断变化的条件、目标与团队决策的实时脉搏——确保 AI 永远锚定在企业的真实之中。</p>
+<div class="bi">
+<p class="en">Ultimately, the Ontology allows each organization to implement and scale human-agent operations, and precisely control how and when agent-driven recommendations, augmentations, and automations can be utilized in frontline contexts. This is uniquely possible because the Ontology is decision-centric, not simply data-centric; it brings together the constituent elements of decision-making—data, logic, action, and security—within a single software system. New data can be rapidly integrated into a full-fidelity semantic representation; new algorithms and business logic can be seamlessly surfaced for both human and AI users; and robust action integration is achieved through real-time connections with the full range of operational systems. Each organization's ontology is a real-time pulse on the changing conditions, ambitions, and decisions being made across teams—ensuring that AI is always anchored in the reality of the enterprise.</p>
+<p class="zh">归根结底，本体论让每个组织都能落地并规模化「人机协同运营」，并精确控制 Agent 驱动的建议、增强与自动化在一线场景中以何种方式、在何时被使用。这一点是独一无二的，因为本体论以决策为中心、而不只是以数据为中心：它把决策的构成要素——数据、逻辑、行动与安全——收拢进同一个软件系统。新数据可以被快速整合进保真的语义表示；新算法和业务逻辑可以被无缝呈现给人类与 AI 用户；稳健的行动集成，通过与全谱系运营系统的实时连接达成。每家组织的本体，都是其不断变化的条件、目标与团队决策的实时脉搏——确保 AI 永远锚定在企业的真实之中。</p>
+</div>
 
-<p>这篇帖子只是触及了本体论底层决策中心架构的表面：系统原生的仿真与情景构建能力、通过 Ontology SDK 提供的可扩展性、支持本体安全零停机演进的 Global Branching 框架、以及在整个企业内规模化人机协同的实战技艺。</p>
+<div class="bi">
+<p class="en">This post has only scratched the surface on the Ontology's underlying decision-centric architecture; the system's native simulation and scenario-building capabilities; the extensibility provided through the Ontology SDK; the Global Branching framework that allows for safe and zero-downtime evolution of the Ontology; and the tradecraft for scaling human-agent teaming across the entire enterprise.</p>
+<p class="zh">这篇帖子只是触及了本体论底层决策中心架构的表面：系统原生的仿真与情景构建能力、通过 Ontology SDK 提供的可扩展性、支持本体安全零停机演进的 Global Branching 框架、以及在整个企业内规模化人机协同的实战技艺。</p>
+</div>
 
-<h3>真实世界案例</h3>
+<h3><span class="en">Real-World Examples</span><span class="zh">真实世界案例</span></h3>
 
 <ul>
 <li>美国航空（American Airlines）如何用本体驱动 AI 增强的航线网络规划</li>
@@ -116,7 +209,25 @@
 <li>Andretti Global 如何用人机协同为 IndyCar 赛车运营提速</li>
 </ul>
 
+<section class="gallery">
+  <h2><span class="zh">原帖配图</span><span class="en">Images from the post</span></h2>
+  <div class="grid">
+    <figure><img src="img/08-02.jpg" loading="lazy" alt=""><figcaption>人类 + Agent 决策的要素</figcaption></figure>
+    <figure><img src="img/08-03.jpg" loading="lazy" alt=""><figcaption>ONTOLOGY · DATA：面向人与 Agent 的本体数据</figcaption></figure>
+    <figure><img src="img/08-04.jpg" loading="lazy" alt=""><figcaption>ONTOLOGY · LOGIC：面向人与 Agent 的本体逻辑</figcaption></figure>
+    <figure><img src="img/08-05.jpg" loading="lazy" alt=""><figcaption>ONTOLOGY · ACTIONS：面向人与 Agent 的本体行动</figcaption></figure>
+    <figure><img src="img/08-06.jpg" loading="lazy" alt=""><figcaption>ONTOLOGY · SECURITY：面向人与 Agent 的本体安全</figcaption></figure>
+    <figure><img src="img/08-07.jpg" loading="lazy" alt=""><figcaption>本体驱动的企业操作系统（原材料战略决策示例）</figcaption></figure>
+    <figure><img src="img/08-08.jpg" loading="lazy" alt=""><figcaption>本体驱动的企业操作系统（互操作扩展示例）</figcaption></figure>
+    <figure><img src="img/08-09.jpg" loading="lazy" alt=""><figcaption>本体驱动的企业操作系统（工作流示例一）</figcaption></figure>
+    <figure><img src="img/08-10.jpg" loading="lazy" alt=""><figcaption>本体驱动的企业操作系统（工作流示例二）</figcaption></figure>
+    <figure><img src="img/08-11.jpg" loading="lazy" alt=""><figcaption>本体驱动的企业操作系统（工作流示例三）</figcaption></figure>
+    <figure><img src="img/08-12.jpg" loading="lazy" alt=""><figcaption>Palantir 官方梗图：拥抱数据堆的 Blob</figcaption></figure>
+  </div>
+</section>
+
 <footer>中文翻译仅供学习交流，版权归原作者所有。数据：1,141 赞 · 137 转发 · 41 回复（截至翻译时）</footer>
 </main>
+<script src="bi.js"></script>
 </body>
 </html>
