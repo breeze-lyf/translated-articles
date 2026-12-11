@@ -12,6 +12,8 @@ html[data-mode="bi"] h2 .en,html[data-mode="bi"] h3 .en{display:inline;font-fami
 .bi > pre{padding:14px 18px;}
 
 /* 原帖配图区 */
+.hero-img { margin:0 0 28px; }
+.hero-img img { width:100%; max-width:100%; height:auto; border-radius:12px; border:1px solid var(--line); display:block; }
 .gallery { margin-top:56px; padding-top:28px; border-top:1px solid var(--line); }
 .gallery .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:18px; }
 .gallery figure { margin:0; }
