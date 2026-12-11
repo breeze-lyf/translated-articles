@@ -5,7 +5,7 @@
 html[data-mode="zh"] .en{display:none!important;}
 html[data-mode="en"] .zh{display:none!important;}
 html[data-mode="bi"] .bi > .en{display:block;margin:0 0 6px;color:#8a8378;font-size:15px;line-height:1.75;font-family:Georgia,"Times New Roman",serif;}
-html[data-mode="bi"] h2 .en,html[data-mode="bi"] h3 .en{display:inline;font-family:Georgia,serif;color:#a49d92;font-size:15px;font-weight:500;margin-left:10px;}
+html[data-mode="bi"] h1 .en,html[data-mode="bi"] h2 .en,html[data-mode="bi"] h3 .en{display:block;font-family:Georgia,serif;color:#a49d92;font-size:15px;font-weight:500;margin:0 0 4px;line-height:1.5;}
 .bi{margin:0 0 18px;}
 .bi > *{margin:0;}
 .bi > blockquote{padding:12px 18px;}
